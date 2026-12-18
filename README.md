@@ -6,6 +6,8 @@ An interactive toy for exploring mathematical phenomena as 3D point clouds, from
 
 Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealways.com) and [Vite](https://vite.dev) + TypeScript. Deployed on [Vercel](https://vercel.com).
 
+![Strange Cosmos showing the Sprott attractor as a glowing purple point cloud, with the control panel open](docs/screenshot-sprott-attractor.jpg)
+
 ## How to use it
 
 - **Pick** a category, then a visualization, from the panel in the top right.
