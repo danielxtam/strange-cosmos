@@ -1,0 +1,19 @@
+import { defineAttractor, num } from './attractor'
+
+export const thomas = defineAttractor({
+  id: 'thomas',
+  name: 'Thomas',
+  description:
+    'René Thomas’ cyclically symmetric attractor: each axis feeds the next through a sine. Lower b to watch it dissolve from order into a lattice-like chaotic walk.',
+  coefficients: {
+    b: num(0.208186, 0.01, 0.35, 0.0001),
+  },
+  system: ({ b }) => (x, y, z, out) => {
+    out[0] = Math.sin(y) - b * x
+    out[1] = Math.sin(z) - b * y
+    out[2] = Math.sin(x) - b * z
+  },
+  start: [0.1, 0, 0],
+  dt: num(0.05, 0.005, 0.2, 0.005),
+  warmup: 2_000,
+})

@@ -1,0 +1,56 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #05060a;
+  color: #e8e6f0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.webgl {
+  position: fixed;
+  inset: 0;
+  outline: none;
+}
+
+.hud {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  max-width: 360px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud h1 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.hud-viz {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.hud-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .hud-desc {
+    display: none;
+  }
+}
