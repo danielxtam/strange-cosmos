@@ -8,7 +8,7 @@ export const hopfFibration: Visualization = {
   description:
     'Heinz Hopf showed in 1931 that the 3-sphere (a sphere in 4D) can be split entirely into circles, one for each point on an ordinary sphere, with every pair of circles linked once. Pick a ring of points on that ordinary sphere and their circles weave together into a torus. Several rings give nested tori. Rotating through 4D makes the whole structure turn inside out.',
   colorBy: 'latitude',
-  pointSize: 18,
+  pointSize: 22.5,
   autoplay: true,
   params: {
     latitudes: num(4, 1, 8, 1, 'tori'),

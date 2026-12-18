@@ -7,7 +7,7 @@ export const sacksSpiral: Visualization = {
   description:
     'Robert Sacks’ 1994 spiral: each integer n sits at radius √n and angle 2π√n, so the perfect squares line up along one ray. Primes gather on curves traced by prime-rich polynomials like Euler’s n² + n + 41. Height rises with n, bending the spiral into a bowl — look straight down to see the classic flat version.',
   colorBy: 'prime gap',
-  pointSize: 34,
+  pointSize: 42.5,
   params: {
     limit: num(150_000, 1_000, 3_000_000, 1_000, 'up to n'),
     height: num(0.6, 0, 2, 0.01, 'bowl depth'),

@@ -58,6 +58,7 @@ export const chaosGame: Visualization = {
     'Start anywhere. Pick one of a few fixed points at random and jump part of the way toward it. Repeat a few hundred thousand times. The randomness cancels out and the points settle onto a perfectly ordered fractal: each shape is made of smaller copies of itself, all the way down. Colors show which copy each point belongs to.',
   colorBy: 'sub-copy',
   pointSize: 12,
+  opacity: 0.55, // very dense: keep it from washing out
   params: {
     shape: select(
       SHAPES.map((s) => s.name),

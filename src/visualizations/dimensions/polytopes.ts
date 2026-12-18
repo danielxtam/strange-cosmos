@@ -93,7 +93,7 @@ export const polytopes: Visualization = {
   description:
     'The 4D relatives of the Platonic solids, rotating through the fourth dimension. The 5-cell is the 4D tetrahedron and the 16-cell the 4D octahedron. The 24-cell has no 3D counterpart at all. The 600-cell is built from 600 tetrahedra, five around every edge, with 120 corners and 720 edges.',
   colorBy: '4D depth',
-  pointSize: 22,
+  pointSize: 27.5,
   autoplay: true,
   params: {
     shape: select(

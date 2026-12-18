@@ -6,7 +6,7 @@ export const mobiusStrip: Visualization = {
   description:
     'A strip of paper with a half twist, joined end to end: it has only one side and one edge. Color runs across the strip from edge to edge. Follow one color around and you return on the opposite side. With an odd number of half twists the strip is one-sided; with an even number it has two sides again.',
   colorBy: 'position across strip',
-  pointSize: 14,
+  pointSize: 17.5,
   params: {
     twists: num(1, 0, 9, 1, 'half twists'),
     width: num(0.5, 0.1, 1, 0.01, 'width'),

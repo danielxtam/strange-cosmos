@@ -8,7 +8,7 @@ export const lissajous: Visualization = {
   description:
     'Three oscillations at right angles, one along each axis. When the frequencies are whole-number ratios, the path closes into a knot-like loop. Jules Lissajous made these with mirrors on vibrating tuning forks in 1857. Shifting the phase rolls the curve smoothly through a family of related shapes.',
   colorBy: 'position along curve',
-  pointSize: 22,
+  pointSize: 27.5,
   autoplay: true,
   params: {
     a: num(3, 1, 12, 1, 'frequency x'),

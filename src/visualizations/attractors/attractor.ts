@@ -24,7 +24,8 @@ export function defineAttractor(config: AttractorConfig): Visualization {
   const params: ParamSchema = {
     ...config.coefficients,
     dt: { label: 'time step', ...config.dt },
-    steps: config.steps ?? num(150_000, 10_000, 600_000, 10_000, 'points'),
+    // Slider tops out at 300k (≈30 ms to compute); up to 1M can be typed in.
+    steps: config.steps ?? { ...num(100_000, 10_000, 1_000_000, 10_000, 'points'), sliderMax: 300_000 },
   }
 
   return {

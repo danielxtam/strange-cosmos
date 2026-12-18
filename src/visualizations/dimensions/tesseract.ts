@@ -19,7 +19,7 @@ export const tesseract: Visualization = {
   description:
     'The four-dimensional cube: 16 corners, 32 edges, 8 cubic cells. You see its shadow in 3D, like a cube drawn on paper. Rotating it through the fourth dimension (the XW, YW and ZW planes) makes the inner cube swell outward until it swaps places with the outer one. Ordinary 3D rotation is left to the camera. It turns on its own; switch off ▶ animate to set the angles by hand.',
   colorBy: '4D depth',
-  pointSize: 26,
+  pointSize: 32.5,
   autoplay: true,
   params: {
     xw: { ...num(25, 0, 360, 0.5, 'rotate XW (°)'), animate: { speed: 24, mode: 'wrap' } },

@@ -7,7 +7,7 @@ export const ulamSpiral: Visualization = {
   description:
     'Stanisław Ulam doodled this during a dull talk in 1963: write the integers in a square spiral and mark the primes. They fall on striking diagonal lines, each one a quadratic polynomial unusually rich in primes. Each prime is raised by the gap to the next prime, so long prime-free stretches show up as spikes.',
   colorBy: 'prime gap',
-  pointSize: 30,
+  pointSize: 37.5,
   params: {
     limit: num(250_000, 1_000, 4_000_000, 1_000, 'up to n'),
     height: num(0.25, 0, 1.5, 0.01, 'gap height'),

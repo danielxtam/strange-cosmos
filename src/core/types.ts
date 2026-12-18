@@ -19,7 +19,13 @@ export interface NumberParam {
   label?: string
   value: number
   min: number
+  /** Hard upper limit, including values typed into the number box (and share links). */
   max: number
+  /**
+   * Optional lower end for the slider only. The slider stops here so it can't be dragged
+   * to an expensive value by accident; typing a number can still go up to `max`.
+   */
+  sliderMax?: number
   step: number
   /** If set, this parameter advances on its own while the ▶ animate toggle is on. */
   animate?: AnimateSpec
@@ -63,8 +69,10 @@ export interface Visualization {
   description: string
   /** What the color gradient represents, e.g. 'speed' or 'prime gap'. */
   colorBy: string
-  /** Suggested point size, applied when the visualization is selected. Defaults to 20. */
+  /** Suggested point size, applied when the visualization is selected. Defaults to 25. */
   pointSize?: number
+  /** Suggested opacity, applied when the visualization is selected. Defaults to 0.7. Lower it for very dense clouds. */
+  opacity?: number
   /** Start with ▶ animate switched on. Only meaningful if some parameter has `animate`. */
   autoplay?: boolean
   params: ParamSchema

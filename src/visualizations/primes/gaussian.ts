@@ -7,7 +7,7 @@ export const gaussianPrimes: Visualization = {
   description:
     'Primes among the complex integers a + bi. Some ordinary primes split: 5 = (2 + i)(2 − i), so 5 is no longer prime here. Others, like 3 and 7, stay prime. The result has fourfold symmetry. Height is the norm a² + b², which lifts the lattice into a bowl. Set height to 0 for the classic flat view.',
   colorBy: 'norm',
-  pointSize: 34,
+  pointSize: 42.5,
   params: {
     radius: num(120, 10, 400, 1, 'radius'),
     height: num(0.5, 0, 2, 0.01, 'bowl depth'),

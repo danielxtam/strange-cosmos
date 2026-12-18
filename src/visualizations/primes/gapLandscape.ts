@@ -7,7 +7,7 @@ export const primeGapLandscape: Visualization = {
   description:
     'How common each gap between consecutive primes is, and how that shifts further along the number line. One axis walks through the primes in blocks, the other is gap size (2, 4, 6, …), and height is how often that gap appears in the block. Gap 6 overtakes 2 and 4 early, and the whole range slowly spreads toward larger gaps.',
   colorBy: 'frequency',
-  pointSize: 16,
+  pointSize: 20,
   params: {
     limit: num(2_000_000, 50_000, 10_000_000, 50_000, 'up to n'),
     blocks: num(120, 20, 300, 1, 'blocks along n'),

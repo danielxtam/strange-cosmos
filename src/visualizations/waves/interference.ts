@@ -10,6 +10,7 @@ export const waveInterference: Visualization = {
     'Ripples spread from several point sources and add together. Where crests meet crests the surface rises; where crests meet troughs they cancel, leaving calm lines that fan outward. Two sources give the pattern behind Young’s double-slit experiment. The waves move on their own; switch off ▶ animate to drag the phase by hand.',
   colorBy: 'height',
   pointSize: 10,
+  opacity: 0.55, // very dense: keep it from washing out
   autoplay: true,
   params: {
     sources: num(2, 1, 8, 1, 'sources'),

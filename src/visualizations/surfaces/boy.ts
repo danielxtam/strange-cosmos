@@ -16,7 +16,7 @@ export const boysSurface: Visualization = {
   description:
     'Werner Boy found this in 1901 when his teacher David Hilbert asked him to prove it couldn’t exist. It is the real projective plane, a surface where every straight line through the center comes back as a single point, squeezed into 3D with threefold symmetry. It passes through itself along three loops that meet at a single triple point.',
   colorBy: 'height',
-  pointSize: 12,
+  pointSize: 15,
   params: {
     rings: num(200, 40, 500, 10, 'rings'),
     spokes: num(360, 60, 900, 10, 'points per ring'),

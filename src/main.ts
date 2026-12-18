@@ -23,8 +23,8 @@ stage.scene.add(cloud.points)
 window.addEventListener('resize', () => cloud.setPixelRatio(stage.pixelRatio))
 
 const appearance: Appearance & { autoRotate: boolean; rotateSpeed: number; drawSeconds: number } = {
-  pointSize: 20,
-  opacity: 0.55,
+  pointSize: 25,
+  opacity: 0.7,
   colorLow: '#3b2bd6',
   colorHigh: '#ff8a4c',
   autoRotate: true,
@@ -71,7 +71,8 @@ function regenerate(animate: boolean): void {
 
 const saveUrl = () => writeUrlState(state.viz.id, state.viz.params, state.values)
 
-const DEFAULT_POINT_SIZE = 20
+const DEFAULT_POINT_SIZE = 25
+const DEFAULT_OPACITY = 0.7
 
 function selectVisualization(viz: Visualization, values?: ParamValues): void {
   state.viz = viz
@@ -89,7 +90,9 @@ function selectVisualization(viz: Visualization, values?: ParamValues): void {
   colorLowController.name(`low ${viz.colorBy}`)
   colorHighController.name(`high ${viz.colorBy}`)
   appearance.pointSize = viz.pointSize ?? DEFAULT_POINT_SIZE
+  appearance.opacity = viz.opacity ?? DEFAULT_OPACITY
   pointSizeController.updateDisplay()
+  opacityController.updateDisplay()
   applyAppearance()
 
   rebuildParamFolder()
@@ -161,7 +164,7 @@ const applyAppearance = () => {
   stage.controls.autoRotateSpeed = appearance.rotateSpeed
 }
 const pointSizeController = lookFolder.add(appearance, 'pointSize', 1, 80, 0.5).name('point size').onChange(applyAppearance)
-lookFolder.add(appearance, 'opacity', 0.05, 1, 0.01).onChange(applyAppearance)
+const opacityController = lookFolder.add(appearance, 'opacity', 0.05, 1, 0.01).onChange(applyAppearance)
 const colorLowController = lookFolder.addColor(appearance, 'colorLow').onChange(applyAppearance)
 const colorHighController = lookFolder.addColor(appearance, 'colorHigh').onChange(applyAppearance)
 lookFolder.add(appearance, 'autoRotate').name('auto rotate').onChange(applyAppearance)

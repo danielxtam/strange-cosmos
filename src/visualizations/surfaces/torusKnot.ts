@@ -10,7 +10,7 @@ export const torusKnot: Visualization = {
   description:
     'A curve wound around a doughnut: p times around the hole and q times through it. When p and q share no common factor it is a single knotted loop; (2, 3) is the trefoil, the simplest true knot. When they share a factor d, it splits into d separate loops, all linked together. Bands of color flow along the tube.',
   colorBy: 'flow',
-  pointSize: 16,
+  pointSize: 20,
   autoplay: true,
   params: {
     p: num(3, 1, 12, 1, 'p (around)'),

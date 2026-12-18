@@ -11,7 +11,7 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 ## How to use it
 
 - **Pick** a category, then a visualization, from the panel in the top right.
-- **Tweak** the parameters and watch the shape change as you drag.
+- **Tweak** the parameters and watch the shape change as you drag. Some sliders (like an attractor's *points*) stop short of their limit to keep things fast; type a bigger number into the box to go further.
 - **Animate:** visualizations marked ▶ below animate on their own. Switch off *▶ animate* to set their parameters by hand.
 - **Explore:** drag to orbit, scroll to zoom, right-drag to pan.
 - **Share:** the URL always holds the current visualization and parameters. Use *copy share link* to send someone exactly what you're seeing.
@@ -75,9 +75,10 @@ export const myViz: Visualization = {
   name: 'My Viz',
   description: 'Shown in the corner of the screen.',
   colorBy: 'density',        // labels the color controls
-  pointSize: 20,             // optional suggested size
+  pointSize: 25,             // optional suggested size (default 25)
+  opacity: 0.7,              // optional suggested opacity (default 0.7); lower it for very dense clouds
   params: {
-    n: num(1000, 10, 10000, 10),                 // slider
+    n: num(1000, 10, 10000, 10),                 // slider: value, min, max, step
     shape: select(['circle', 'square'], 0),       // dropdown (value = option index)
   },
   generate: ({ n }) => ({ positions: new Float32Array(/* xyz… */), scalars: /* optional 0–1 per point */ undefined }),
@@ -86,6 +87,10 @@ export const myViz: Visualization = {
 
 Then add it to a category in `src/visualizations/index.ts` (or add a new category there). Ids must be unique across all categories. The GUI, URL state and rendering are automatic.
 For an ODE-based attractor, use `defineAttractor()` and just write the equations.
+
+For expensive parameters, add `sliderMax` (for example `{ ...num(100_000, 10_000, 1_000_000, 10_000), sliderMax: 300_000 }`). The slider then stops at `sliderMax` so it can't be dragged somewhere slow by accident, while typed values can still go up to `max`.
+
+Keep phones and tablets in mind when picking defaults: drawing cost grows with *points × point size²*. Dense clouds should use small points.
 
 By default every cloud is re-centered and scaled to fill the screen. Return `extent` from `generate()` to keep a fixed scale instead, for example so a shape doesn't resize while it rotates.
 

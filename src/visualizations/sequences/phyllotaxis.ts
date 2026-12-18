@@ -9,7 +9,7 @@ export const phyllotaxis: Visualization = {
   description:
     'How sunflowers pack their seeds: each new seed is placed a fixed angle around from the previous one. At the golden angle (≈137.5°) the seeds never line up, giving the densest packing, and interlocking spirals appear in Fibonacci numbers. The animation sweeps the angle slightly either side of golden; watch the spirals break into straight spokes and re-form. Curl wraps the disc into a dome or a sphere.',
   colorBy: 'seed age',
-  pointSize: 40,
+  pointSize: 50,
   autoplay: true,
   params: {
     // Capped at 10k: while animating, the outermost seed moves (seeds × speed)°/s, so more would strobe.

@@ -48,7 +48,7 @@ export const kleinBottle: Visualization = {
   description:
     'A closed surface with no inside and no outside: an ant walking on it can reach every point without crossing an edge. A true Klein bottle needs four dimensions. In 3D it has to pass through itself, which is why the neck pierces the side. The figure-8 version shows the same object in a different 3D form.',
   colorBy: 'position along surface',
-  pointSize: 12,
+  pointSize: 15,
   params: {
     shape: select(
       SHAPES.map((s) => s.name),

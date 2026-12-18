@@ -74,6 +74,7 @@ export const hydrogenOrbitals: Visualization = {
     'Where the electron in a hydrogen atom is likely to be found. Each point is a random sample from the probability cloud |ψ|² given by the Schrödinger equation, so denser regions are more likely positions. The two colors show the sign of the wavefunction: lobes of opposite sign are what make chemical bonds form, or fail to.',
   colorBy: 'wavefunction sign',
   pointSize: 12,
+  opacity: 0.55, // very dense: keep it from washing out
   params: {
     orbital: select(
       ORBITALS.map((o) => o.label),
