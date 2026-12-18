@@ -13,12 +13,15 @@ export function buildParamControls(
 ): void {
   for (const [key, def] of Object.entries(schema)) {
     switch (def.type) {
-      case 'number':
-        folder
+      case 'number': {
+        const controller = folder
           .add(values, key, def.min, def.max, def.step)
           .name(def.label ?? key)
           .onChange(onChange)
+        // Animated values change without user input; listen() keeps the slider in sync.
+        if (def.animate) controller.listen()
         break
+      }
     }
   }
 }

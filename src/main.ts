@@ -5,6 +5,7 @@ import { PointCloudView, type Appearance } from './core/pointCloudView'
 import { buildParamControls, clearFolder } from './core/gui'
 import { defaultValues, type ParamValues, type Visualization } from './core/types'
 import { applyUrlValues, readUrlState, writeUrlState } from './core/urlState'
+import { ParamAnimator, hasAnimatableParams } from './core/animator'
 import { categories, categoryOf, getVisualization, visualizations } from './visualizations'
 
 // ---------------------------------------------------------------------------
@@ -39,6 +40,12 @@ const state = {
   animatingReveal: false,
 }
 
+/** ▶ animate toggle. Shown only for visualizations with animatable params; reset on every switch. */
+const animation = { playing: false, speed: 1 }
+const animator = new ParamAnimator()
+/** How long the last animated regeneration took, and when it started (ms). */
+const animTiming = { lastCost: 0, lastStart: -Infinity }
+
 // ---------------------------------------------------------------------------
 // Regeneration — coalesced to at most once per frame while dragging sliders
 // ---------------------------------------------------------------------------
@@ -55,18 +62,23 @@ function queueRegenerate(): void {
 
 function regenerate(animate: boolean): void {
   cloud.setData(state.viz.generate(state.values))
-  writeUrlState(state.viz.id, state.viz.params, state.values)
+  saveUrl()
 
   state.animatingReveal = animate && appearance.drawSeconds > 0
   state.revealed = state.animatingReveal ? 0 : cloud.count
   cloud.setVisibleCount(state.revealed)
 }
 
+const saveUrl = () => writeUrlState(state.viz.id, state.viz.params, state.values)
+
 const DEFAULT_POINT_SIZE = 20
 
 function selectVisualization(viz: Visualization, values?: ParamValues): void {
   state.viz = viz
   state.values = values ?? defaultValues(viz.params)
+  animator.reset()
+  // Each visualization decides whether it starts animated; ones that can't animate are always off.
+  animation.playing = hasAnimatableParams(viz.params) && (viz.autoplay ?? false)
 
   const category = categoryOf(viz)
   hudCategory.textContent = category.name
@@ -126,6 +138,18 @@ const paramFolder = gui.addFolder('Parameters')
 
 function rebuildParamFolder(): void {
   clearFolder(paramFolder)
+  if (hasAnimatableParams(state.viz.params)) {
+    paramFolder
+      .add(animation, 'playing')
+      .name('▶ animate')
+      .onChange((playing: boolean) => {
+        // On pause: render the exact final values (the last frames may have been skipped
+        // by the time budget) and save them to the URL, which isn't updated while playing
+        // because browsers throttle history updates.
+        if (!playing) regenerate(false)
+      })
+    paramFolder.add(animation, 'speed', 0, 4, 0.05).name('animation speed')
+  }
   buildParamControls(paramFolder, state.viz.params, state.values, queueRegenerate)
   paramFolder.add({ reset: () => selectVisualization(state.viz) }, 'reset').name('↺ reset parameters')
 }
@@ -148,6 +172,7 @@ const actionsFolder = gui.addFolder('Actions')
 const actions = {
   replay: () => regenerate(true),
   copyLink: async () => {
+    saveUrl() // in case an animation has moved the values since the last save
     try {
       await navigator.clipboard.writeText(window.location.href)
       copyController.name('✓ link copied')
@@ -177,13 +202,29 @@ window.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------------------
 
 stage.onFrame((dt) => {
-  if (!state.animatingReveal) return
-  state.revealed += (cloud.count / appearance.drawSeconds) * dt
-  if (state.revealed >= cloud.count) {
-    state.revealed = cloud.count
-    state.animatingReveal = false
+  // 1. The "drawing" reveal runs first; parameter animation waits until it's done.
+  if (state.animatingReveal) {
+    state.revealed += (cloud.count / appearance.drawSeconds) * dt
+    if (state.revealed >= cloud.count) {
+      state.revealed = cloud.count
+      state.animatingReveal = false
+    }
+    cloud.setVisibleCount(state.revealed)
+    return
   }
-  cloud.setVisibleCount(state.revealed)
+
+  // 2. Parameter animation: values advance every frame; the cloud is regenerated
+  //    when time allows. Spending at most ~half the time regenerating means heavy settings
+  //    (e.g. Lorenz at 600k points) update less often instead of freezing the camera.
+  if (animation.playing && animator.step(state.viz.params, state.values, dt, animation.speed)) {
+    const now = performance.now()
+    if (now - animTiming.lastStart >= animTiming.lastCost * 2) {
+      cloud.setData(state.viz.generate(state.values))
+      cloud.setVisibleCount(cloud.count)
+      animTiming.lastStart = now
+      animTiming.lastCost = performance.now() - now
+    }
+  }
 })
 
 // ---------------------------------------------------------------------------

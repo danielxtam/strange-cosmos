@@ -75,8 +75,23 @@ export class PointCloudView {
 
   setData(cloud: PointCloud): void {
     const count = cloud.positions.length / 3
-    const positions = normalize(cloud.positions)
+    const positions = normalize(cloud.positions, cloud.extent)
     const scalars = cloud.scalars ?? new Float32Array(count).fill(0.5)
+
+    // Same size as before (typical while animating): update the buffers in place
+    // instead of allocating a new geometry every frame.
+    if (count === this._count && count > 0) {
+      const pos = this.geometry.getAttribute('position') as THREE.BufferAttribute
+      const sca = this.geometry.getAttribute('aScalar') as THREE.BufferAttribute
+      pos.copyArray(positions)
+      sca.copyArray(scalars)
+      pos.needsUpdate = true
+      sca.needsUpdate = true
+      // Invalidate the cached bounds so frustum culling uses the new shape, not the first frame's.
+      this.geometry.boundingSphere = null
+      this.geometry.boundingBox = null
+      return
+    }
 
     const geometry = new THREE.BufferGeometry()
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
@@ -109,10 +124,21 @@ export class PointCloudView {
 /**
  * Centers the cloud, scales it to FIT_RADIUS, and converts from the math
  * convention (z up) to the Three.js convention (y up): (x, y, z) → (x, z, -y).
+ * With a fixed `extent`, skips centering and uses that as the scale reference.
  */
-function normalize(src: Float32Array): Float32Array {
+function normalize(src: Float32Array, extent?: number): Float32Array {
   const out = new Float32Array(src.length)
   if (src.length === 0) return out
+
+  if (extent !== undefined && extent > 0) {
+    const scale = FIT_RADIUS / extent
+    for (let i = 0; i < src.length; i += 3) {
+      out[i] = src[i] * scale
+      out[i + 1] = src[i + 2] * scale
+      out[i + 2] = -src[i + 1] * scale
+    }
+    return out
+  }
 
   const min = [Infinity, Infinity, Infinity]
   const max = [-Infinity, -Infinity, -Infinity]

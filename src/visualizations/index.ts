@@ -6,6 +6,8 @@ import { halvorsen } from './attractors/halvorsen'
 import { sacksSpiral } from './primes/sacks'
 import { ulamSpiral } from './primes/ulam'
 import { sphericalPrimes } from './primes/spherical'
+import { tesseract } from './dimensions/tesseract'
+import { waveInterference } from './waves/interference'
 
 /**
  * Registry of all visualizations, grouped by category.
@@ -21,6 +23,16 @@ export const categories: Category[] = [
     id: 'primes',
     name: 'Prime Numbers',
     visualizations: [sacksSpiral, ulamSpiral, sphericalPrimes],
+  },
+  {
+    id: 'dimensions',
+    name: 'Higher Dimensions',
+    visualizations: [tesseract],
+  },
+  {
+    id: 'waves',
+    name: 'Waves',
+    visualizations: [waveInterference],
   },
 ]
 

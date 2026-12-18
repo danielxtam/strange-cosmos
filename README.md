@@ -10,6 +10,7 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 
 - **Pick** a category, then a visualization, from the panel in the top right.
 - **Tweak** the parameters and watch the shape change as you drag.
+- **Animate:** Tesseract and Wave Interference animate on their own. Switch off *▶ animate* to set their parameters by hand.
 - **Explore:** drag to orbit, scroll to zoom, right-drag to pan.
 - **Share:** the URL always holds the current visualization and parameters. Use *copy share link* to send someone exactly what you're seeing.
 - **Capture:** *save PNG* downloads the current view. Press `H` to hide the panel first.
@@ -20,6 +21,8 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 |---|---|---|
 | Strange Attractors | Lorenz, Aizawa, Thomas, Halvorsen | speed along the trajectory |
 | Prime Numbers | Sacks Spiral, Ulam Spiral, Spherical Primes | gap to the next prime |
+| Higher Dimensions | Tesseract | position along the 4th axis (w) |
+| Waves | Wave Interference | surface height |
 
 ## Developing locally
 
@@ -48,6 +51,10 @@ src/
       lorenz.ts aizawa.ts thomas.ts halvorsen.ts
     primes/
       sacks.ts ulam.ts spherical.ts
+    dimensions/
+      tesseract.ts
+    waves/
+      interference.ts
 ```
 
 ## Adding a visualization
@@ -68,3 +75,7 @@ export const myViz: Visualization = {
 
 Then add it to a category in `src/visualizations/index.ts` (or add a new category there). Ids must be unique across all categories. The GUI, URL state and rendering are automatic.
 For an ODE-based attractor, use `defineAttractor()` and just write the equations.
+
+By default every cloud is re-centered and scaled to fill the screen. Return `extent` from `generate()` to keep a fixed scale instead, for example so a shape doesn't resize while it rotates.
+
+To make a parameter animatable, add `animate: { speed, mode: 'wrap' | 'bounce' }` to it. The ▶ animate toggle appears automatically; set `autoplay: true` on the visualization to start it switched on. Keep `generate()` fast for these (under ~10 ms), since it runs every frame while playing. Only animate parameters whose output changes *smoothly*: chaotic systems like attractors produce a completely different point cloud for every tiny change, which flickers.

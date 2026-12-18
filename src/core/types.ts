@@ -4,6 +4,16 @@
  * a point cloud. The core handles rendering, GUI, camera and URL state.
  */
 
+export interface AnimateSpec {
+  /** Units per second at speed ×1 (degrees per second for an angle). */
+  speed: number
+  /** `wrap` loops max → min (angles, phases); `bounce` ping-pongs between the bounds. */
+  mode: 'wrap' | 'bounce'
+  /** Optional narrower range to animate within. Defaults to the parameter's min/max. */
+  min?: number
+  max?: number
+}
+
 export interface NumberParam {
   type: 'number'
   label?: string
@@ -11,6 +21,8 @@ export interface NumberParam {
   min: number
   max: number
   step: number
+  /** If set, this parameter advances on its own while the ▶ animate toggle is on. */
+  animate?: AnimateSpec
 }
 
 // Room to grow: booleans, selects, colors, ...
@@ -27,6 +39,13 @@ export interface PointCloud {
    * (e.g. speed along a trajectory, or prime density).
    */
   scalars?: Float32Array
+  /**
+   * Optional fixed half-size of the scene, in the visualization's own units.
+   * When set, the cloud is NOT re-centered or auto-fitted: the origin stays at
+   * the center and `extent` maps to the standard screen size. Use it when the
+   * shape should keep a stable scale while parameters change (e.g. rotations).
+   */
+  extent?: number
 }
 
 export interface Visualization {
@@ -38,6 +57,8 @@ export interface Visualization {
   colorBy: string
   /** Suggested point size, applied when the visualization is selected. Defaults to 20. */
   pointSize?: number
+  /** Start with ▶ animate switched on. Only meaningful if some parameter has `animate`. */
+  autoplay?: boolean
   params: ParamSchema
   generate(values: ParamValues): PointCloud
 }
