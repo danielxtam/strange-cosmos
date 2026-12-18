@@ -1,5 +1,5 @@
-import type { NumberParam, ParamSchema, ParamValues, Visualization } from '../core/types'
-import { integrateRK4, normalizeRobust, type Derivative } from '../math/ode'
+import { num, type NumberParam, type ParamSchema, type ParamValues, type Visualization } from '../../core/types'
+import { integrateRK4, normalizeRobust, type Derivative } from '../../math/ode'
 
 interface AttractorConfig {
   id: string
@@ -24,13 +24,14 @@ export function defineAttractor(config: AttractorConfig): Visualization {
   const params: ParamSchema = {
     ...config.coefficients,
     dt: { label: 'time step', ...config.dt },
-    steps: config.steps ?? { type: 'number', label: 'points', value: 150_000, min: 10_000, max: 600_000, step: 10_000 },
+    steps: config.steps ?? num(150_000, 10_000, 600_000, 10_000, 'points'),
   }
 
   return {
     id: config.id,
     name: config.name,
     description: config.description,
+    colorBy: 'speed',
     params,
     generate(values) {
       const trajectory = integrateRK4(config.system(values), {
@@ -46,13 +47,3 @@ export function defineAttractor(config: AttractorConfig): Visualization {
     },
   }
 }
-
-/** Shorthand for a numeric parameter. */
-export const num = (value: number, min: number, max: number, step: number, label?: string): NumberParam => ({
-  type: 'number',
-  value,
-  min,
-  max,
-  step,
-  label,
-})

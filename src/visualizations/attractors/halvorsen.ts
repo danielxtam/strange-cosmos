@@ -1,4 +1,5 @@
-import { defineAttractor, num } from './attractor'
+import { num } from '../../core/types'
+import { defineAttractor } from './attractor'
 
 export const halvorsen = defineAttractor({
   id: 'halvorsen',

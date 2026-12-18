@@ -1,6 +1,6 @@
 # Strange Cosmos
 
-An interactive toy for exploring mathematical phenomena as 3D point clouds — strange attractors today, number sets (primes, …) next.
+An interactive toy for exploring mathematical phenomena as 3D point clouds, from strange attractors to prime number spirals.
 
 Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealways.com) and [Vite](https://vite.dev) + TypeScript.
 
@@ -15,6 +15,13 @@ npm run build    # static site in dist/
 **Controls:** drag to orbit, scroll to zoom, right-drag to pan, `H` to hide the panel.
 The URL hash always reflects the current visualization + parameters — copy it to share a configuration.
 
+## Visualizations
+
+| Category | Visualizations | Color shows |
+|---|---|---|
+| Strange Attractors | Lorenz, Aizawa, Thomas, Halvorsen | speed along the trajectory |
+| Prime Numbers | Sacks Spiral, Ulam Spiral, Spherical Primes | gap to the next prime |
+
 ## Project structure
 
 ```
@@ -28,25 +35,31 @@ src/
     urlState.ts           shareable #hash state
   math/
     ode.ts                RK4 integrator + robust normalization
+    primes.ts             sieve of Eratosthenes, prime gaps
   visualizations/
-    attractor.ts          defineAttractor(): turns ODE equations into a Visualization
-    lorenz.ts aizawa.ts thomas.ts halvorsen.ts
-    index.ts              registry
+    index.ts              registry: categories → visualizations
+    attractors/
+      attractor.ts        defineAttractor(): turns ODE equations into a Visualization
+      lorenz.ts aizawa.ts thomas.ts halvorsen.ts
+    primes/
+      sacks.ts ulam.ts spherical.ts
 ```
 
 ## Adding a visualization
 
-Create a file in `src/visualizations/` that exports a `Visualization`:
+Create a file in the relevant category folder under `src/visualizations/` that exports a `Visualization`:
 
 ```ts
 export const myViz: Visualization = {
   id: 'my-viz',
   name: 'My Viz',
   description: 'Shown in the corner of the screen.',
-  params: { n: { type: 'number', value: 1000, min: 10, max: 10000, step: 10 } },
+  colorBy: 'density',        // labels the color controls
+  pointSize: 20,             // optional suggested size
+  params: { n: num(1000, 10, 10000, 10) },
   generate: ({ n }) => ({ positions: new Float32Array(/* xyz… */), scalars: /* optional 0–1 per point */ undefined }),
 }
 ```
 
-Then add it to the array in `src/visualizations/index.ts`. The GUI, URL state and rendering are automatic.
+Then add it to a category in `src/visualizations/index.ts` (or add a new category there). Ids must be unique across all categories. The GUI, URL state and rendering are automatic.
 For an ODE-based attractor, use `defineAttractor()` and just write the equations.

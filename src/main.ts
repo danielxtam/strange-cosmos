@@ -5,13 +5,14 @@ import { PointCloudView, type Appearance } from './core/pointCloudView'
 import { buildParamControls, clearFolder } from './core/gui'
 import { defaultValues, type ParamValues, type Visualization } from './core/types'
 import { applyUrlValues, readUrlState, writeUrlState } from './core/urlState'
-import { getVisualization, visualizations } from './visualizations'
+import { categories, categoryOf, getVisualization, visualizations } from './visualizations'
 
 // ---------------------------------------------------------------------------
 // Setup
 // ---------------------------------------------------------------------------
 
 const canvas = document.querySelector<HTMLCanvasElement>('canvas.webgl')!
+const hudCategory = document.querySelector<HTMLElement>('.hud-cat')!
 const hudName = document.querySelector<HTMLElement>('.hud-viz')!
 const hudDesc = document.querySelector<HTMLElement>('.hud-desc')!
 
@@ -61,11 +62,24 @@ function regenerate(animate: boolean): void {
   cloud.setVisibleCount(state.revealed)
 }
 
+const DEFAULT_POINT_SIZE = 20
+
 function selectVisualization(viz: Visualization, values?: ParamValues): void {
   state.viz = viz
   state.values = values ?? defaultValues(viz.params)
+
+  const category = categoryOf(viz)
+  hudCategory.textContent = category.name
   hudName.textContent = viz.name
   hudDesc.textContent = viz.description
+
+  syncSelectors(category.id, viz.id)
+  colorLowController.name(`low ${viz.colorBy}`)
+  colorHighController.name(`high ${viz.colorBy}`)
+  appearance.pointSize = viz.pointSize ?? DEFAULT_POINT_SIZE
+  pointSizeController.updateDisplay()
+  applyAppearance()
+
   rebuildParamFolder()
   regenerate(true)
 }
@@ -76,11 +90,37 @@ function selectVisualization(viz: Visualization, values?: ParamValues): void {
 
 const gui = new GUI({ title: 'Strange Cosmos' })
 
-const selector = { visualization: state.viz.id }
+// Two-level picker: category first, then a visualization within it.
+const vizOptions = (categoryId: string) =>
+  Object.fromEntries(
+    (categories.find((c) => c.id === categoryId) ?? categories[0]).visualizations.map((v) => [v.name, v.id]),
+  )
+
+const selector = { category: categories[0].id, visualization: state.viz.id }
+let shownCategoryId = selector.category
+
+const categoryController = gui
+  .add(selector, 'category', Object.fromEntries(categories.map((c) => [c.name, c.id])))
+  .onChange((id: string) => {
+    const category = categories.find((c) => c.id === id) ?? categories[0]
+    selectVisualization(category.visualizations[0])
+  })
+
 const vizController = gui
-  .add(selector, 'visualization', Object.fromEntries(visualizations.map((v) => [v.name, v.id])))
-  .name('visualization')
+  .add(selector, 'visualization', vizOptions(selector.category))
   .onChange((id: string) => selectVisualization(getVisualization(id)))
+
+/** Keep both dropdowns in step with the current visualization (e.g. after loading a share link). */
+function syncSelectors(categoryId: string, vizId: string): void {
+  selector.category = categoryId
+  selector.visualization = vizId
+  categoryController.updateDisplay()
+  if (categoryId !== shownCategoryId) {
+    vizController.options(vizOptions(categoryId))
+    shownCategoryId = categoryId
+  }
+  vizController.updateDisplay()
+}
 
 const paramFolder = gui.addFolder('Parameters')
 
@@ -96,10 +136,10 @@ const applyAppearance = () => {
   stage.controls.autoRotate = appearance.autoRotate
   stage.controls.autoRotateSpeed = appearance.rotateSpeed
 }
-lookFolder.add(appearance, 'pointSize', 1, 80, 0.5).name('point size').onChange(applyAppearance)
+const pointSizeController = lookFolder.add(appearance, 'pointSize', 1, 80, 0.5).name('point size').onChange(applyAppearance)
 lookFolder.add(appearance, 'opacity', 0.05, 1, 0.01).onChange(applyAppearance)
-lookFolder.addColor(appearance, 'colorLow').name('slow color').onChange(applyAppearance)
-lookFolder.addColor(appearance, 'colorHigh').name('fast color').onChange(applyAppearance)
+const colorLowController = lookFolder.addColor(appearance, 'colorLow').onChange(applyAppearance)
+const colorHighController = lookFolder.addColor(appearance, 'colorHigh').onChange(applyAppearance)
 lookFolder.add(appearance, 'autoRotate').name('auto rotate').onChange(applyAppearance)
 lookFolder.add(appearance, 'rotateSpeed', -5, 5, 0.1).name('rotate speed').onChange(applyAppearance)
 lookFolder.add(appearance, 'drawSeconds', 0, 15, 0.5).name('draw duration (s)')
@@ -152,8 +192,5 @@ stage.onFrame((dt) => {
 
 const fromUrl = readUrlState()
 const initialViz = getVisualization(fromUrl.vizId)
-selector.visualization = initialViz.id
-vizController.updateDisplay()
-applyAppearance()
 selectVisualization(initialViz, applyUrlValues(initialViz.params, defaultValues(initialViz.params), fromUrl.values))
 stage.start()
