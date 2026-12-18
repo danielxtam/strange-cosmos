@@ -1,7 +1,8 @@
 import { num, type Visualization } from '../../core/types'
+import { edgesToCloud, rotateAndProject, type Vec4 } from './fourD'
 
 /** The 16 vertices of a tesseract: every combination of (±1, ±1, ±1, ±1). */
-const VERTICES: number[][] = Array.from({ length: 16 }, (_, i) => [0, 1, 2, 3].map((bit) => ((i >> bit) & 1 ? 1 : -1)))
+const VERTICES: Vec4[] = Array.from({ length: 16 }, (_, i) => [0, 1, 2, 3].map((bit) => ((i >> bit) & 1 ? 1 : -1)) as Vec4)
 
 /** The 32 edges: pairs of vertices that differ in exactly one coordinate. */
 const EDGES: Array<[number, number]> = []
@@ -10,18 +11,6 @@ for (let a = 0; a < 16; a++) {
     const b = a ^ (1 << bit)
     if (a < b) EDGES.push([a, b])
   }
-}
-
-const DEG = Math.PI / 180
-
-/** Rotate point `p` in the plane spanned by axes i and j. Mutates p. */
-function rotate(p: number[], i: number, j: number, angle: number): void {
-  const c = Math.cos(angle)
-  const s = Math.sin(angle)
-  const a = p[i]
-  const b = p[j]
-  p[i] = a * c - b * s
-  p[j] = a * s + b * c
 }
 
 export const tesseract: Visualization = {
@@ -40,36 +29,9 @@ export const tesseract: Visualization = {
     detail: num(600, 50, 2_000, 50, 'points per edge'),
   },
   generate({ xw, yw, zw, distance, detail }) {
-    // Rotate the vertices in 4D, then project 4D → 3D with a perspective divide on w.
-    const projected = VERTICES.map((v) => {
-      const p = [...v]
-      rotate(p, 0, 3, xw * DEG)
-      rotate(p, 1, 3, yw * DEG)
-      rotate(p, 2, 3, zw * DEG)
-      const s = distance / (distance - p[3])
-      return { x: p[0] * s, y: p[1] * s, z: p[2] * s, w: p[3] }
-    })
-
-    const perEdge = Math.round(detail)
-    const positions = new Float32Array(EDGES.length * perEdge * 3)
-    const scalars = new Float32Array(EDGES.length * perEdge)
-    let k = 0
-
-    // Interpolating the projected endpoints is exact: perspective projection maps straight lines to straight lines.
-    for (const [ia, ib] of EDGES) {
-      const a = projected[ia]
-      const b = projected[ib]
-      for (let t = 0; t < perEdge; t++) {
-        const f = perEdge === 1 ? 0.5 : t / (perEdge - 1)
-        positions[k * 3] = a.x + (b.x - a.x) * f
-        positions[k * 3 + 1] = a.y + (b.y - a.y) * f
-        positions[k * 3 + 2] = a.z + (b.z - a.z) * f
-        // Vertices have |w| ≤ 2 (they lie on a 4D sphere of radius 2).
-        scalars[k] = (a.w + (b.w - a.w) * f + 2) / 4
-        k++
-      }
-    }
-
+    const projected = rotateAndProject(VERTICES, { xw, yw, zw }, distance)
+    // Vertices have |w| ≤ 2 (they lie on a 4D sphere of radius 2).
+    const { positions, scalars } = edgesToCloud(projected, EDGES, Math.round(detail), 2)
     // Fixed scale: the outer cube at rest fills the screen, and stays put as you rotate.
     return { positions, scalars, extent: distance / (distance - 1) }
   },

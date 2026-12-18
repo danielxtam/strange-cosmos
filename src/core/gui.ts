@@ -22,6 +22,12 @@ export function buildParamControls(
         if (def.animate) controller.listen()
         break
       }
+      case 'select':
+        folder
+          .add(values, key, Object.fromEntries(def.options.map((option, i) => [option, i])))
+          .name(def.label ?? key)
+          .onChange(onChange)
+        break
     }
   }
 }

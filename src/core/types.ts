@@ -25,8 +25,16 @@ export interface NumberParam {
   animate?: AnimateSpec
 }
 
-// Room to grow: booleans, selects, colors, ...
-export type ParamDef = NumberParam
+/** A named choice, shown as a dropdown. The stored value is the option's index. */
+export interface SelectParam {
+  type: 'select'
+  label?: string
+  /** Index into `options`. */
+  value: number
+  options: string[]
+}
+
+export type ParamDef = NumberParam | SelectParam
 
 export type ParamSchema = Record<string, ParamDef>
 export type ParamValues = Record<string, number>
@@ -75,6 +83,14 @@ export function defaultValues(schema: ParamSchema): ParamValues {
   for (const [key, def] of Object.entries(schema)) values[key] = def.value
   return values
 }
+
+/** Shorthand for a dropdown parameter; `value` is the index of the default option. */
+export const select = (options: string[], value = 0, label?: string): SelectParam => ({
+  type: 'select',
+  options,
+  value,
+  label,
+})
 
 /** Shorthand for a numeric parameter. */
 export const num = (value: number, min: number, max: number, step: number, label?: string): NumberParam => ({

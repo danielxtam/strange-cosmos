@@ -22,7 +22,11 @@ export function applyUrlValues(schema: ParamSchema, defaults: ParamValues, urlVa
   const values = { ...defaults }
   for (const [key, def] of Object.entries(schema)) {
     const v = urlValues[key]
-    if (v !== undefined) values[key] = Math.min(def.max, Math.max(def.min, v))
+    if (v === undefined) continue
+    values[key] =
+      def.type === 'select'
+        ? Math.min(def.options.length - 1, Math.max(0, Math.round(v)))
+        : Math.min(def.max, Math.max(def.min, v))
   }
   return values
 }
@@ -30,7 +34,7 @@ export function applyUrlValues(schema: ParamSchema, defaults: ParamValues, urlVa
 export function writeUrlState(vizId: string, schema: ParamSchema, values: ParamValues): void {
   const params = new URLSearchParams({ viz: vizId })
   for (const [key, def] of Object.entries(schema)) {
-    params.set(key, String(roundToStep(values[key], def.step)))
+    params.set(key, String(def.type === 'select' ? values[key] : roundToStep(values[key], def.step)))
   }
   // replaceState: don't spam the back button with every slider tick.
   history.replaceState(null, '', `#${params.toString()}`)

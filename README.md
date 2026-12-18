@@ -10,7 +10,7 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 
 - **Pick** a category, then a visualization, from the panel in the top right.
 - **Tweak** the parameters and watch the shape change as you drag.
-- **Animate:** Tesseract and Wave Interference animate on their own. Switch off *▶ animate* to set their parameters by hand.
+- **Animate:** visualizations marked ▶ below animate on their own. Switch off *▶ animate* to set their parameters by hand.
 - **Explore:** drag to orbit, scroll to zoom, right-drag to pan.
 - **Share:** the URL always holds the current visualization and parameters. Use *copy share link* to send someone exactly what you're seeing.
 - **Capture:** *save PNG* downloads the current view. Press `H` to hide the panel first.
@@ -19,10 +19,16 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 
 | Category | Visualizations | Color shows |
 |---|---|---|
-| Strange Attractors | Lorenz, Aizawa, Thomas, Halvorsen | speed along the trajectory |
-| Prime Numbers | Sacks Spiral, Ulam Spiral, Spherical Primes | gap to the next prime |
-| Higher Dimensions | Tesseract | position along the 4th axis (w) |
-| Waves | Wave Interference | surface height |
+| Strange Attractors | Lorenz, Aizawa, Thomas, Halvorsen, Rössler, Chen, Dadras, Four-Wing, Rabinovich–Fabrikant, Sprott | speed along the trajectory |
+| Prime Numbers | Sacks Spiral, Ulam Spiral, Spherical Primes, Gaussian Primes, Prime Gap Landscape | prime gap, norm or frequency |
+| Higher Dimensions | Tesseract ▶, 4D Polytopes ▶, Hopf Fibration ▶ | position along the 4th axis, or latitude |
+| Waves | Wave Interference ▶, Chladni Patterns, Lissajous Curve ▶ | surface height, vibration, position along curve |
+| Quantum | Hydrogen Orbitals | sign of the wavefunction |
+| Number Sequences | Collatz Tree, Phyllotaxis ▶ | steps from 1, seed age |
+| Fractals | Chaos Game, Barnsley Fern | which sub-copy or rule |
+| Surfaces & Knots | Torus Knot ▶, Klein Bottle, Boy's Surface, Möbius Strip | flow, position on the surface, height |
+
+▶ animates on its own.
 
 ## Developing locally
 
@@ -44,17 +50,17 @@ src/
   math/
     ode.ts                RK4 integrator + robust normalization
     primes.ts             sieve of Eratosthenes, prime gaps
+    random.ts             seeded random numbers (repeatable sampling)
   visualizations/
     index.ts              registry: categories → visualizations
-    attractors/
-      attractor.ts        defineAttractor(): turns ODE equations into a Visualization
-      lorenz.ts aizawa.ts thomas.ts halvorsen.ts
-    primes/
-      sacks.ts ulam.ts spherical.ts
-    dimensions/
-      tesseract.ts
-    waves/
-      interference.ts
+    attractors/           defineAttractor() + one file per system
+    primes/               sacks, ulam, spherical, gaussian, gapLandscape
+    dimensions/           fourD.ts (shared 4D helpers), tesseract, polytopes, hopf
+    waves/                interference, chladni, lissajous
+    quantum/              hydrogen
+    sequences/            collatz, phyllotaxis
+    fractals/             chaosGame, fern
+    surfaces/             torusKnot, klein, boy, mobius
 ```
 
 ## Adding a visualization
@@ -68,7 +74,10 @@ export const myViz: Visualization = {
   description: 'Shown in the corner of the screen.',
   colorBy: 'density',        // labels the color controls
   pointSize: 20,             // optional suggested size
-  params: { n: num(1000, 10, 10000, 10) },
+  params: {
+    n: num(1000, 10, 10000, 10),                 // slider
+    shape: select(['circle', 'square'], 0),       // dropdown (value = option index)
+  },
   generate: ({ n }) => ({ positions: new Float32Array(/* xyz… */), scalars: /* optional 0–1 per point */ undefined }),
 }
 ```
@@ -77,5 +86,7 @@ Then add it to a category in `src/visualizations/index.ts` (or add a new categor
 For an ODE-based attractor, use `defineAttractor()` and just write the equations.
 
 By default every cloud is re-centered and scaled to fill the screen. Return `extent` from `generate()` to keep a fixed scale instead, for example so a shape doesn't resize while it rotates.
+
+Visualizations built from random samples should use `seededRandom(seed)` from `src/math/random.ts` instead of `Math.random()`, so the same parameters always give the same picture and share links reproduce exactly.
 
 To make a parameter animatable, add `animate: { speed, mode: 'wrap' | 'bounce' }` to it. The ▶ animate toggle appears automatically; set `autoplay: true` on the visualization to start it switched on. Keep `generate()` fast for these (under ~10 ms), since it runs every frame while playing. Only animate parameters whose output changes *smoothly*: chaotic systems like attractors produce a completely different point cloud for every tiny change, which flickers.

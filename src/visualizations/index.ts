@@ -3,11 +3,32 @@ import { lorenz } from './attractors/lorenz'
 import { aizawa } from './attractors/aizawa'
 import { thomas } from './attractors/thomas'
 import { halvorsen } from './attractors/halvorsen'
+import { rossler } from './attractors/rossler'
+import { chen } from './attractors/chen'
+import { dadras } from './attractors/dadras'
+import { fourWing } from './attractors/fourWing'
+import { rabinovichFabrikant } from './attractors/rabinovichFabrikant'
+import { sprott } from './attractors/sprott'
 import { sacksSpiral } from './primes/sacks'
 import { ulamSpiral } from './primes/ulam'
 import { sphericalPrimes } from './primes/spherical'
+import { gaussianPrimes } from './primes/gaussian'
+import { primeGapLandscape } from './primes/gapLandscape'
 import { tesseract } from './dimensions/tesseract'
+import { polytopes } from './dimensions/polytopes'
+import { hopfFibration } from './dimensions/hopf'
 import { waveInterference } from './waves/interference'
+import { chladni } from './waves/chladni'
+import { lissajous } from './waves/lissajous'
+import { hydrogenOrbitals } from './quantum/hydrogen'
+import { collatzTree } from './sequences/collatz'
+import { phyllotaxis } from './sequences/phyllotaxis'
+import { chaosGame } from './fractals/chaosGame'
+import { barnsleyFern } from './fractals/fern'
+import { torusKnot } from './surfaces/torusKnot'
+import { kleinBottle } from './surfaces/klein'
+import { boysSurface } from './surfaces/boy'
+import { mobiusStrip } from './surfaces/mobius'
 
 /**
  * Registry of all visualizations, grouped by category.
@@ -17,22 +38,42 @@ export const categories: Category[] = [
   {
     id: 'attractors',
     name: 'Strange Attractors',
-    visualizations: [lorenz, aizawa, thomas, halvorsen],
+    visualizations: [lorenz, aizawa, thomas, halvorsen, rossler, chen, dadras, fourWing, rabinovichFabrikant, sprott],
   },
   {
     id: 'primes',
     name: 'Prime Numbers',
-    visualizations: [sacksSpiral, ulamSpiral, sphericalPrimes],
+    visualizations: [sacksSpiral, ulamSpiral, sphericalPrimes, gaussianPrimes, primeGapLandscape],
   },
   {
     id: 'dimensions',
     name: 'Higher Dimensions',
-    visualizations: [tesseract],
+    visualizations: [tesseract, polytopes, hopfFibration],
   },
   {
     id: 'waves',
     name: 'Waves',
-    visualizations: [waveInterference],
+    visualizations: [waveInterference, chladni, lissajous],
+  },
+  {
+    id: 'quantum',
+    name: 'Quantum',
+    visualizations: [hydrogenOrbitals],
+  },
+  {
+    id: 'sequences',
+    name: 'Number Sequences',
+    visualizations: [collatzTree, phyllotaxis],
+  },
+  {
+    id: 'fractals',
+    name: 'Fractals',
+    visualizations: [chaosGame, barnsleyFern],
+  },
+  {
+    id: 'surfaces',
+    name: 'Surfaces & Knots',
+    visualizations: [torusKnot, kleinBottle, boysSurface, mobiusStrip],
   },
 ]
 

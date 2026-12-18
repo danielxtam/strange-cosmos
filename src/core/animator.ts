@@ -27,8 +27,8 @@ export class ParamAnimator {
 
     let changed = false
     for (const [key, def] of Object.entries(schema)) {
+      if (def.type !== 'number' || !def.animate) continue
       const anim = def.animate
-      if (!anim) continue
 
       const lo = anim.min ?? def.min
       const hi = anim.max ?? def.max
@@ -64,4 +64,4 @@ export class ParamAnimator {
 }
 
 export const hasAnimatableParams = (schema: ParamSchema): boolean =>
-  Object.values(schema).some((def) => def.animate !== undefined)
+  Object.values(schema).some((def) => def.type === 'number' && def.animate !== undefined)
