@@ -2,18 +2,17 @@
 
 An interactive toy for exploring mathematical phenomena as 3D point clouds, from strange attractors to prime number spirals.
 
-Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealways.com) and [Vite](https://vite.dev) + TypeScript.
+**▶ Try it live: [strange-cosmos.vercel.app](https://strange-cosmos.vercel.app/)**
 
-## Run it
+Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealways.com) and [Vite](https://vite.dev) + TypeScript. Deployed on [Vercel](https://vercel.com).
 
-```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # static site in dist/
-```
+## How to use it
 
-**Controls:** drag to orbit, scroll to zoom, right-drag to pan, `H` to hide the panel.
-The URL hash always reflects the current visualization + parameters — copy it to share a configuration.
+- **Pick** a category, then a visualization, from the panel in the top right.
+- **Tweak** the parameters and watch the shape change as you drag.
+- **Explore:** drag to orbit, scroll to zoom, right-drag to pan.
+- **Share:** the URL always holds the current visualization and parameters. Use *copy share link* to send someone exactly what you're seeing.
+- **Capture:** *save PNG* downloads the current view. Press `H` to hide the panel first.
 
 ## Visualizations
 
@@ -21,6 +20,12 @@ The URL hash always reflects the current visualization + parameters — copy it 
 |---|---|---|
 | Strange Attractors | Lorenz, Aizawa, Thomas, Halvorsen | speed along the trajectory |
 | Prime Numbers | Sacks Spiral, Ulam Spiral, Spherical Primes | gap to the next prime |
+
+## Developing locally
+
+```bash
+npm install && npm run dev   # http://localhost:5173
+```
 
 ## Project structure
 
