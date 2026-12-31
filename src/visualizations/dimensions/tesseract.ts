@@ -17,7 +17,7 @@ export const tesseract: Visualization = {
   id: 'tesseract',
   name: 'Tesseract',
   description:
-    'The four-dimensional cube: 16 corners, 32 edges, 8 cubic cells. You see its shadow in 3D, like a cube drawn on paper. Rotating it through the fourth dimension (the XW, YW and ZW planes) makes the inner cube swell outward until it swaps places with the outer one. Ordinary 3D rotation is left to the camera. It turns on its own; switch off ▶ animate to set the angles by hand.',
+    'A square is a cube’s flat cousin, and a tesseract is the next step up: a cube in four dimensions. It has 16 corners, each joined to four others. You are seeing its 3D shadow, so as it turns through the fourth dimension, the inner and outer cubes seem to swap places.',
   colorBy: '4D depth',
   pointSize: 32.5,
   autoplay: true,

@@ -5,7 +5,7 @@ export const thomas = defineAttractor({
   id: 'thomas',
   name: 'Thomas',
   description:
-    'René Thomas’ cyclically symmetric attractor: each axis feeds the next through a sine. Lower b to watch it dissolve from order into a lattice-like chaotic walk.',
+    'René Thomas was a biologist who studied feedback loops in living cells. In his system, three directions push each other in a circle: y drives x, z drives y and x drives z, while friction slows them all. The less friction there is, the further the point wanders.',
   coefficients: {
     b: num(0.208186, 0.01, 0.35, 0.0001),
   },

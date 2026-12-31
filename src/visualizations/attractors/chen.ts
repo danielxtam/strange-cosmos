@@ -5,7 +5,7 @@ export const chen = defineAttractor({
   id: 'chen',
   name: 'Chen',
   description:
-    'Guanrong Chen found this cousin of the Lorenz system in 1999, while working on how to control chaos. It has a similar two-winged form, but its wings are more tightly wound and connected in a different way.',
+    'In 1999, Guanrong Chen was looking for ways to make calm systems chaotic when he found this close cousin of Lorenz’s butterfly. The ingredients are nearly the same, but one direction now feeds its own growth instead of fading. That winds the two wings together more tightly.',
   coefficients: {
     a: num(35, 20, 50, 0.1),
     b: num(3, 1, 6, 0.01),

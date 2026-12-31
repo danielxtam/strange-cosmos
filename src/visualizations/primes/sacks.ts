@@ -5,7 +5,7 @@ export const sacksSpiral: Visualization = {
   id: 'sacks',
   name: 'Sacks Spiral',
   description:
-    'Robert Sacks’ 1994 spiral: each integer n sits at radius √n and angle 2π√n, so the perfect squares line up along one ray. Primes gather on curves traced by prime-rich polynomials like Euler’s n² + n + 41. Height rises with n, bending the spiral into a bowl — look straight down to see the classic flat version.',
+    'In 1994, Robert Sacks wound the whole numbers into a spiral and marked the primes, which gather along curves. Each number’s square root sets both its distance from the center and how many turns it has made, so the perfect squares would all land on one straight line.',
   colorBy: 'prime gap',
   pointSize: 42.5,
   params: {

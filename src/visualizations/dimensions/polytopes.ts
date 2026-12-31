@@ -91,7 +91,7 @@ export const polytopes: Visualization = {
   id: 'polytopes',
   name: '4D Polytopes',
   description:
-    'The 4D relatives of the Platonic solids, rotating through the fourth dimension. The 5-cell is the 4D tetrahedron and the 16-cell the 4D octahedron. The 24-cell has no 3D counterpart at all. The 600-cell is built from 600 tetrahedra, five around every edge, with 120 corners and 720 edges.',
+    'In the 1850s, Ludwig Schläfli worked out that four dimensions allow six perfectly regular shapes, one more than the five we have in 3D. Every corner and every edge of a shape is identical to the rest. They only look uneven here because you are seeing their 3D shadows as they turn.',
   colorBy: '4D depth',
   pointSize: 27.5,
   autoplay: true,

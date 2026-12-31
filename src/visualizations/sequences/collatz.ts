@@ -42,7 +42,7 @@ export const collatzTree: Visualization = {
   id: 'collatz',
   name: 'Collatz Tree',
   description:
-    'Pick a number. If it is even, halve it; if odd, triple it and add 1. Repeat. Every number ever tested eventually reaches 1, but nobody has proved that it always will. Here every path is drawn backwards from 1, turning one way for even numbers and another for odd ones. Shared paths merge, and the whole set grows into a branching coral.',
+    'Pick any number. If it’s even, halve it; if it’s odd, triple it and add 1. Every number ever tested ends up at 1, but nobody has proved that they all do. Each branch is one number’s path, drawn backwards from 1.',
   colorBy: 'steps from 1',
   pointSize: 20,
   params: {

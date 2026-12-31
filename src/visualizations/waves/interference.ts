@@ -7,7 +7,7 @@ export const waveInterference: Visualization = {
   id: 'interference',
   name: 'Wave Interference',
   description:
-    'Ripples spread from several point sources and add together. Where crests meet crests the surface rises; where crests meet troughs they cancel, leaving calm lines that fan outward. Two sources give the pattern behind Young’s double-slit experiment. The waves move on their own; switch off ▶ animate to drag the phase by hand.',
+    'Drop two pebbles in a pond and their ripples pass through each other. At every spot, the heights of the waves simply add up: two crests make a taller one, while a crest and a trough cancel out. The calm lines are where they always cancel.',
   colorBy: 'height',
   pointSize: 10,
   opacity: 0.55, // very dense: keep it from washing out

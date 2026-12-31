@@ -71,7 +71,7 @@ export const hydrogenOrbitals: Visualization = {
   id: 'hydrogen',
   name: 'Hydrogen Orbitals',
   description:
-    'Where the electron in a hydrogen atom is likely to be found. Each point is a random sample from the probability cloud |ψ|² given by the Schrödinger equation, so denser regions are more likely positions. The two colors show the sign of the wavefunction: lobes of opposite sign are what make chemical bonds form, or fail to.',
+    'In 1926, Erwin Schrödinger described the electron as a wave, and Max Born realized that the wave gives the odds of finding it in each place. Every point here is one possible position, so dense areas are the likeliest. The two colors mark where the wave is positive or negative.',
   colorBy: 'wavefunction sign',
   pointSize: 12,
   opacity: 0.55, // very dense: keep it from washing out

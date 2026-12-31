@@ -6,7 +6,7 @@ export const hopfFibration: Visualization = {
   id: 'hopf',
   name: 'Hopf Fibration',
   description:
-    'Heinz Hopf showed in 1931 that the 3-sphere (a sphere in 4D) can be split entirely into circles, one for each point on an ordinary sphere, with every pair of circles linked once. Pick a ring of points on that ordinary sphere and their circles weave together into a torus. Several rings give nested tori. Rotating through 4D makes the whole structure turn inside out.',
+    'In 1931, Heinz Hopf found that a sphere in four dimensions can be split entirely into circles, with every pair linked like a chain. Each circle matches one point on an ordinary sphere. A ring of those points gives a ring of circles, which weave together into a doughnut.',
   colorBy: 'latitude',
   pointSize: 22.5,
   autoplay: true,

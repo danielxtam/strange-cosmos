@@ -5,7 +5,7 @@ export const rabinovichFabrikant = defineAttractor({
   id: 'rabinovich-fabrikant',
   name: 'Rabinovich–Fabrikant',
   description:
-    'A 1979 model of waves in non-equilibrium media (such as plasma). It is notoriously sensitive: nudging α or γ makes it alternate between chaos, simple loops and blowing up entirely. When it does blow up, the drawing stops early.',
+    'In 1979, Mikhail Rabinovich and Anatoly Fabrikant were modelling waves in substances like plasma. The pushes on the point grow quickly as it moves away from the center, so the system is very touchy. A small nudge to either setting can turn chaos into a simple loop, or make it fly apart.',
   coefficients: {
     alpha: num(0.14, 0.01, 1.2, 0.001, 'α (alpha)'),
     gamma: num(0.1, 0.01, 1, 0.001, 'γ (gamma)'),

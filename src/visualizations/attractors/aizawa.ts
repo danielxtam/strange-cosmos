@@ -5,7 +5,7 @@ export const aizawa = defineAttractor({
   id: 'aizawa',
   name: 'Aizawa',
   description:
-    'A sphere-like attractor with a tube punched through its axis. Trajectories spiral over the surface and periodically dive down the central tunnel.',
+    'Imagine a sphere with a tunnel drilled through its middle. A single point circles around the vertical axis, drifting outward and back in as its height changes. It winds over the outside of the sphere, then dives through the tunnel and starts again.',
   coefficients: {
     a: num(0.95, 0, 2, 0.01),
     b: num(0.7, 0, 2, 0.01),

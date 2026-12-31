@@ -46,7 +46,7 @@ export const kleinBottle: Visualization = {
   id: 'klein-bottle',
   name: 'Klein Bottle',
   description:
-    'A closed surface with no inside and no outside: an ant walking on it can reach every point without crossing an edge. A true Klein bottle needs four dimensions. In 3D it has to pass through itself, which is why the neck pierces the side. The figure-8 version shows the same object in a different 3D form.',
+    'In 1882, Felix Klein described a surface with no inside or outside: an ant could walk everywhere on it without ever crossing an edge. To make one, bend a tube around and join its ends from the wrong side. That takes a fourth dimension, so in 3D the neck has to pass through the wall.',
   colorBy: 'position along surface',
   pointSize: 15,
   params: {

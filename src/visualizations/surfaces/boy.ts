@@ -14,7 +14,7 @@ export const boysSurface: Visualization = {
   id: 'boys-surface',
   name: "Boy's Surface",
   description:
-    'Werner Boy found this in 1901 when his teacher David Hilbert asked him to prove it couldn’t exist. It is the real projective plane, a surface where every straight line through the center comes back as a single point, squeezed into 3D with threefold symmetry. It passes through itself along three loops that meet at a single triple point.',
+    'In 1901, David Hilbert asked his student Werner Boy to prove that a surface like this couldn’t exist. Boy found one instead. Take a disc and glue every point on its rim to the point directly opposite. In 3D, that only works if the surface passes through itself.',
   colorBy: 'height',
   pointSize: 15,
   params: {

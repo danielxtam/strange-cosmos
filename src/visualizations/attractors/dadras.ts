@@ -5,7 +5,7 @@ export const dadras = defineAttractor({
   id: 'dadras',
   name: 'Dadras',
   description:
-    'Sara Dadras and Hamid Momeni published this system in 2009. Its trajectories wrap around two twisted lobes and form a shape like a looping ribbon. Small changes to c and e reshape the lobes a great deal.',
+    'Sara Dadras and Hamid Momeni introduced this system in 2009. A point moves in three directions, and the push in each one depends partly on the other two multiplied together. Those combined pushes bend its path into two twisted lobes, like a looping ribbon.',
   coefficients: {
     a: num(3, 1, 5, 0.01),
     b: num(2.7, 1, 4, 0.01),

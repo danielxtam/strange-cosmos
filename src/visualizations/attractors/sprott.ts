@@ -5,7 +5,7 @@ export const sprott = defineAttractor({
   id: 'sprott',
   name: 'Sprott',
   description:
-    'Julien Clinton Sprott has spent decades searching for the simplest equations that can produce chaos. This 2014 system of his traces a twisted, shell-like loop from just two coefficients.',
+    'Julien Clinton Sprott has spent decades hunting for the simplest equations that produce chaos, and published this system in 2014. Where the point starts decides its fate: from some places it keeps winding around a twisted shell like this one, and from others it is drawn into a completely different path.',
   coefficients: {
     a: num(2.07, 1.5, 2.5, 0.001),
     b: num(1.79, 1.2, 2.2, 0.001),

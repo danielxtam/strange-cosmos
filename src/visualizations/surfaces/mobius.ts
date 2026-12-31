@@ -4,7 +4,7 @@ export const mobiusStrip: Visualization = {
   id: 'mobius',
   name: 'Möbius Strip',
   description:
-    'A strip of paper with a half twist, joined end to end: it has only one side and one edge. Color runs across the strip from edge to edge. Follow one color around and you return on the opposite side. With an odd number of half twists the strip is one-sided; with an even number it has two sides again.',
+    'In 1858, August Möbius and Johann Listing each discovered this shape on their own. Give a strip of paper a half twist and join the ends, and it has only one side and one edge. An odd number of half twists always does this, while an even number gives two sides again.',
   colorBy: 'position across strip',
   pointSize: 17.5,
   params: {

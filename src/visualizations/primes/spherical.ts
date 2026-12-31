@@ -5,7 +5,7 @@ export const sphericalPrimes: Visualization = {
   id: 'spherical-primes',
   name: 'Spherical Primes',
   description:
-    'Plot each prime p at distance p and angle p radians and spiral arms appear. They aren’t really about primes: 44/7 and 710/113 are close to 2π, so numbers 44 or 710 apart line up. Lift sets a second angle of lift × p, which wraps the flat pattern into 3D. Set lift to 0 for the classic flat version.',
+    'Place each prime as far from the center as its own value, and turn it by that many radians. Spiral arms appear, but they aren’t a secret of the primes: 44 steps come very close to a whole number of turns, so numbers 44 apart line up. A second turn lifts the pattern into 3D.',
   colorBy: 'prime gap',
   pointSize: 42.5,
   params: {

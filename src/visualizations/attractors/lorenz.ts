@@ -5,7 +5,7 @@ export const lorenz = defineAttractor({
   id: 'lorenz',
   name: 'Lorenz',
   description:
-    'Edward Lorenz’s 1963 model of atmospheric convection — the butterfly that launched chaos theory. Tiny changes in starting conditions lead to wildly different paths.',
+    'In 1961, Edward Lorenz reran a weather simulation with a slightly rounded number and got a completely different forecast. His famous 1963 model shows the same effect. A single point keeps moving, and its position alone decides where it goes next. The butterfly is the trail it leaves.',
   coefficients: {
     sigma: num(10, 0, 30, 0.1, 'σ (sigma)'),
     rho: num(28, 0, 60, 0.1, 'ρ (rho)'),

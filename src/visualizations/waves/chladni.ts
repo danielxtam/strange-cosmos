@@ -5,7 +5,7 @@ export const chladni: Visualization = {
   id: 'chladni',
   name: 'Chladni Patterns',
   description:
-    'In 1787 Ernst Chladni scattered sand on a metal plate and drew a violin bow along its edge. The sand bounced off the moving parts and settled on the lines that stay still. Each pair of mode numbers (n, m) gives a different pattern. Height shows how far the plate swings at each point, so the sand lines sit where the surface crosses zero. (When n = m, only the “+” combination exists, so it is used automatically.)',
+    'In 1787, Ernst Chladni scattered sand on a metal plate and made it sing with a violin bow. The sand bounces off the parts that vibrate and settles where the plate stays still. Changing the two mode numbers changes how many ripples fit across the plate, which redraws the pattern.',
   colorBy: 'vibration',
   pointSize: 14,
   opacity: 0.55, // very dense: keep it from washing out

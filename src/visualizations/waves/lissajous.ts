@@ -6,7 +6,7 @@ export const lissajous: Visualization = {
   id: 'lissajous',
   name: 'Lissajous Curve',
   description:
-    'Three oscillations at right angles, one along each axis. When the frequencies are whole-number ratios, the path closes into a knot-like loop. Jules Lissajous made these with mirrors on vibrating tuning forks in 1857. Shifting the phase rolls the curve smoothly through a family of related shapes.',
+    'In the 1850s, Jules Lissajous drew curves with light by bouncing it off mirrors on vibrating tuning forks. Here, a point swings back and forth in three directions at once, each at its own steady rate. Because the rates are whole numbers, it always returns to where it began, closing the loop.',
   colorBy: 'position along curve',
   pointSize: 27.5,
   autoplay: true,

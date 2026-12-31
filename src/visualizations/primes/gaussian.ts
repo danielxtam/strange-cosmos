@@ -5,7 +5,7 @@ export const gaussianPrimes: Visualization = {
   id: 'gaussian-primes',
   name: 'Gaussian Primes',
   description:
-    'Primes among the complex integers a + bi. Some ordinary primes split: 5 = (2 + i)(2 − i), so 5 is no longer prime here. Others, like 3 and 7, stay prime. The result has fourfold symmetry. Height is the norm a² + b², which lifts the lattice into a bowl. Set height to 0 for the classic flat view.',
+    'In 1832, Carl Friedrich Gauss extended the whole numbers from a line to a flat grid. Primes work differently there: 5 can be split into smaller pieces, while 3 and 7 still can’t. Each point is a prime on that grid, raised higher the further it is from the center.',
   colorBy: 'norm',
   pointSize: 42.5,
   params: {

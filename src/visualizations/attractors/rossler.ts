@@ -5,7 +5,7 @@ export const rossler = defineAttractor({
   id: 'rossler',
   name: 'Rössler',
   description:
-    'Otto Rössler designed this in 1976 as the simplest possible chaotic flow: a flat spiral that every so often gets flung upward and folded back onto itself. Raise c to watch it go through period doubling into chaos.',
+    'In 1976, Otto Rössler set out to build a chaotic system even simpler than Lorenz’s. A point spirals outward on a nearly flat disc. When it strays too far to one side, it is flung upward, then folded back into the spiral to start again.',
   coefficients: {
     a: num(0.2, 0, 0.5, 0.001),
     b: num(0.2, 0, 2, 0.001),

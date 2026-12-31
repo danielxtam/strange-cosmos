@@ -5,7 +5,7 @@ export const barnsleyFern: Visualization = {
   id: 'fern',
   name: 'Barnsley Fern',
   description:
-    'Michael Barnsley showed in 1988 that four simple stretch-and-shift rules, applied at random, draw a convincing fern. Leaves, leaflets and sub-leaflets all come from the same four maps. This version adds a third dimension: curl tilts the leaflets out of the plane, and twist spirals the stem as it grows.',
+    'In 1988, Michael Barnsley showed that four simple rules can draw a convincing fern. One makes the stem, and the others shrink, tilt and shift the whole fern to make its leaves. Pick a rule at random, move the point, and repeat: every leaf becomes a small copy of the whole.',
   colorBy: 'which rule',
   pointSize: 12,
   opacity: 0.55, // very dense: keep it from washing out

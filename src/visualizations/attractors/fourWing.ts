@@ -5,7 +5,7 @@ export const fourWing = defineAttractor({
   id: 'four-wing',
   name: 'Four-Wing',
   description:
-    'Where Lorenz has two wings, this system has four. A trajectory orbits one wing for a while, then jumps unpredictably to one of the others, so the four lobes fill in like the petals of a flower.',
+    'Lorenz’s butterfly has two wings, and this system has four. One direction feeds its own growth while the other two fade, and each is pushed by the other two multiplied together. The point circles one wing for a while, then jumps to another.',
   coefficients: {
     a: num(0.2, 0.05, 0.4, 0.001),
     b: num(0.01, -0.1, 0.1, 0.001),
