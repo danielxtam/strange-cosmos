@@ -73,6 +73,7 @@ export const hydrogenOrbitals: Visualization = {
   description:
     'In 1926, Erwin Schrödinger described the electron as a wave, and Max Born realized that the wave gives the odds of finding it in each place. Every point here is one possible position, so dense areas are the likeliest. The two colors mark where the wave is positive or negative.',
   colorBy: 'wavefunction sign',
+  colorLabels: ['negative wave', 'positive wave'],
   pointSize: 12,
   opacity: 0.55, // very dense: keep it from washing out
   params: {

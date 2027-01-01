@@ -8,6 +8,7 @@ export const lissajous: Visualization = {
   description:
     'In the 1850s, Jules Lissajous drew curves with light by bouncing it off mirrors on vibrating tuning forks. Here, a point swings back and forth in three directions at once, each at its own steady rate. Because the rates are whole numbers, it always returns to where it began, closing the loop.',
   colorBy: 'position along curve',
+  colorLabels: ['start of curve', 'middle of curve'],
   pointSize: 27.5,
   autoplay: true,
   params: {

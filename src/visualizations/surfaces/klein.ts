@@ -48,6 +48,7 @@ export const kleinBottle: Visualization = {
   description:
     'In 1882, Felix Klein described a surface with no inside or outside: an ant could walk everywhere on it without ever crossing an edge. To make one, bend a tube around and join its ends from the wrong side. That takes a fourth dimension, so in 3D the neck has to pass through the wall.',
   colorBy: 'position along surface',
+  colorLabels: ['start of surface', 'end of surface'],
   pointSize: 15,
   params: {
     shape: select(

@@ -15,8 +15,8 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 - **Tweak** the parameters and watch the shape change as you drag. Some sliders (like an attractor's *points*) stop short of their limit to keep things fast; type a bigger number into the box to go further.
 - **Animate:** visualizations marked ▶ below animate on their own. Switch off *▶ animate* to set their parameters by hand.
 - **Explore:** drag to orbit, scroll to zoom, right-drag to pan.
-- **Share:** the URL always holds the current visualization and parameters. Use *copy share link* to send someone exactly what you're seeing.
-- **Capture:** *save PNG* downloads the current view. Press `H` to hide the controls first.
+- **Share:** use *copy share link* to send someone the current visualization and its parameters. Camera angle and appearance settings aren't included, and animated visualizations start playing when the link is opened.
+- **Capture:** *save PNG* downloads the current view, without the controls or text. For your own screenshots or screen recordings, press `H` to hide or show the controls.
 
 ## Visualizations
 
@@ -35,8 +35,13 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 
 ## Developing locally
 
+Requires [Node.js](https://nodejs.org) 20.19+ or 22.12+.
+
 ```bash
-npm install && npm run dev   # http://localhost:5173
+npm install
+npm run dev       # dev server at http://localhost:5173
+npm run build     # type-check, then build for production into dist/
+npm run preview   # serve the production build locally
 ```
 
 ## Project structure
@@ -72,11 +77,14 @@ src/
 Create a file in the relevant category folder under `src/visualizations/` that exports a `Visualization`:
 
 ```ts
+import { num, select, type Visualization } from '../../core/types'
+
 export const myViz: Visualization = {
   id: 'my-viz',
   name: 'My Viz',
   description: 'Shown in the corner of the screen.',
-  colorBy: 'density',        // labels the color controls
+  colorBy: 'density',        // labels the color controls: "low density" / "high density"
+  colorLabels: ['sparse', 'dense'], // optional: replaces those labels when low/high reads oddly
   pointSize: 25,             // optional suggested size (default 25)
   opacity: 0.7,              // optional suggested opacity (default 0.7); lower it for very dense clouds
   params: {
@@ -101,4 +109,4 @@ By default every cloud is re-centered and scaled to fill the screen. Return `ext
 
 Visualizations built from random samples should use `seededRandom(seed)` from `src/math/random.ts` instead of `Math.random()`, so the same parameters always give the same picture and share links reproduce exactly.
 
-To make a parameter animatable, add `animate: { speed, mode: 'wrap' | 'bounce' }` to it. The ▶ animate toggle appears automatically; set `autoplay: true` on the visualization to start it switched on. Keep `generate()` fast for these (under ~10 ms), since it runs every frame while playing. Only animate parameters whose output changes *smoothly*: chaotic systems like attractors produce a completely different point cloud for every tiny change, which flickers.
+To make a parameter animatable, add `animate: { speed, mode: 'wrap' | 'bounce' }` to it. Add `min` and `max` there to animate over only part of the slider's range, as Phyllotaxis does; while playing, values outside that range are pulled back into it. The ▶ animate toggle appears automatically; set `autoplay: true` on the visualization to start it switched on. Keep `generate()` fast for these (under ~10 ms), since it runs every frame while playing. Only animate parameters whose output changes *smoothly*: chaotic systems like attractors produce a completely different point cloud for every tiny change, which flickers.

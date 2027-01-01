@@ -60,6 +60,8 @@ export interface PointCloud {
    * shape should keep a stable scale while parameters change (e.g. rotations).
    */
   extent?: number
+  /** Optional message shown on screen, e.g. when the parameters have no sensible picture. */
+  notice?: string
 }
 
 export interface Visualization {
@@ -69,6 +71,11 @@ export interface Visualization {
   description: string
   /** What the color gradient represents, e.g. 'speed' or 'prime gap'. */
   colorBy: string
+  /**
+   * Optional names for the [low, high] color controls, for when "low/high <colorBy>" reads
+   * oddly because the colors mark categories or positions rather than an amount.
+   */
+  colorLabels?: [low: string, high: string]
   /** Suggested point size, applied when the visualization is selected. Defaults to 25. */
   pointSize?: number
   /** Suggested opacity, applied when the visualization is selected. Defaults to 0.7. Lower it for very dense clouds. */

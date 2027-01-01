@@ -49,6 +49,17 @@ body {
   opacity: 0.6;
 }
 
+.hud-notice {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ff8a4c;
+}
+
+.hud-notice:empty {
+  display: none;
+}
+
 .browse {
   position: fixed;
   top: 16px;

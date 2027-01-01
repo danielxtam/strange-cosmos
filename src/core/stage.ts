@@ -11,7 +11,7 @@ export class Stage {
   readonly renderer: THREE.WebGLRenderer
   readonly controls: OrbitControls
 
-  private readonly clock = new THREE.Clock()
+  private readonly timer = new THREE.Timer()
   private readonly frameCallbacks: Array<(dt: number, elapsed: number) => void> = []
 
   constructor(private readonly canvas: HTMLCanvasElement) {
@@ -42,9 +42,10 @@ export class Stage {
   }
 
   start(): void {
-    this.renderer.setAnimationLoop(() => {
-      const dt = this.clock.getDelta()
-      const elapsed = this.clock.elapsedTime
+    this.renderer.setAnimationLoop((time) => {
+      this.timer.update(time)
+      const dt = this.timer.getDelta()
+      const elapsed = this.timer.getElapsed()
       for (const cb of this.frameCallbacks) cb(dt, elapsed)
       this.controls.update(dt)
       this.renderer.render(this.scene, this.camera)

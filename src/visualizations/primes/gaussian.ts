@@ -7,6 +7,7 @@ export const gaussianPrimes: Visualization = {
   description:
     'In 1832, Carl Friedrich Gauss extended the whole numbers from a line to a flat grid. Primes work differently there: 5 can be split into smaller pieces, while 3 and 7 still can’t. Each point is a prime on that grid, raised higher the further it is from the center.',
   colorBy: 'norm',
+  colorLabels: ['near center', 'far from center'],
   pointSize: 42.5,
   params: {
     radius: num(120, 10, 400, 1, 'radius'),

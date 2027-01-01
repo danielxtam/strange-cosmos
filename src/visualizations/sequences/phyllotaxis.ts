@@ -9,6 +9,7 @@ export const phyllotaxis: Visualization = {
   description:
     'Sunflowers pack their seeds with one simple habit: each new seed is turned by the same angle from the last. At about 137.5 degrees, the golden angle, seeds never line up and no space is wasted. Watch the spirals break into straight spokes as the angle drifts away from it.',
   colorBy: 'seed age',
+  colorLabels: ['newest seeds', 'oldest seeds'],
   pointSize: 50,
   autoplay: true,
   params: {

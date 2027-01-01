@@ -17,13 +17,15 @@ const canvas = document.querySelector<HTMLCanvasElement>('canvas.webgl')!
 const hudCategory = document.querySelector<HTMLElement>('.hud-cat')!
 const hudName = document.querySelector<HTMLElement>('.hud-viz')!
 const hudDesc = document.querySelector<HTMLElement>('.hud-desc')!
+const hudNotice = document.querySelector<HTMLElement>('.hud-notice')!
 
 const stage = new Stage(canvas)
 const cloud = new PointCloudView(stage.pixelRatio)
 stage.scene.add(cloud.points)
 window.addEventListener('resize', () => cloud.setPixelRatio(stage.pixelRatio))
 
-const appearance: Appearance & { autoRotate: boolean; rotateSpeed: number; drawSeconds: number } = {
+/** Point size and opacity are fallbacks: a visualization can suggest its own. */
+const DEFAULT_APPEARANCE: Appearance & { autoRotate: boolean; rotateSpeed: number; drawSeconds: number } = {
   pointSize: 25,
   opacity: 0.7,
   colorLow: '#3b2bd6',
@@ -32,6 +34,7 @@ const appearance: Appearance & { autoRotate: boolean; rotateSpeed: number; drawS
   rotateSpeed: 0.6,
   drawSeconds: 4,
 }
+const appearance = { ...DEFAULT_APPEARANCE }
 
 const state = {
   viz: visualizations[0] as Visualization,
@@ -41,8 +44,9 @@ const state = {
   animatingReveal: false,
 }
 
+const DEFAULT_ANIMATION_SPEED = 1
 /** ▶ animate toggle. Shown only for visualizations with animatable params; reset on every switch. */
-const animation = { playing: false, speed: 1 }
+const animation = { playing: false, speed: DEFAULT_ANIMATION_SPEED }
 const animator = new ParamAnimator()
 /** How long the last animated regeneration took, and when it started (ms). */
 const animTiming = { lastCost: 0, lastStart: -Infinity }
@@ -62,7 +66,9 @@ function queueRegenerate(): void {
 }
 
 function regenerate(animate: boolean): void {
-  cloud.setData(state.viz.generate(state.values))
+  const data = state.viz.generate(state.values)
+  cloud.setData(data)
+  hudNotice.textContent = data.notice ?? ''
   saveUrl()
 
   state.animatingReveal = animate && appearance.drawSeconds > 0
@@ -72,15 +78,14 @@ function regenerate(animate: boolean): void {
 
 const saveUrl = () => writeUrlState(state.viz.id, state.viz.params, state.values)
 
-const DEFAULT_POINT_SIZE = 25
-const DEFAULT_OPACITY = 0.7
+/** The point size and opacity that suit a visualization. */
+const suggestedLook = (viz: Visualization) => ({
+  pointSize: viz.pointSize ?? DEFAULT_APPEARANCE.pointSize,
+  opacity: viz.opacity ?? DEFAULT_APPEARANCE.opacity,
+})
 
 function selectVisualization(viz: Visualization, values?: ParamValues): void {
   state.viz = viz
-  state.values = values ?? defaultValues(viz.params)
-  animator.reset()
-  // Each visualization decides whether it starts animated; ones that can't animate are always off.
-  animation.playing = hasAnimatableParams(viz.params) && (viz.autoplay ?? false)
 
   const category = categoryOf(viz)
   hudCategory.textContent = category.name
@@ -88,14 +93,22 @@ function selectVisualization(viz: Visualization, values?: ParamValues): void {
   hudDesc.textContent = viz.description
 
   syncSelectors(category.id, viz.id)
-  colorLowController.name(`low ${viz.colorBy}`)
-  colorHighController.name(`high ${viz.colorBy}`)
-  appearance.pointSize = viz.pointSize ?? DEFAULT_POINT_SIZE
-  appearance.opacity = viz.opacity ?? DEFAULT_OPACITY
-  pointSizeController.updateDisplay()
-  opacityController.updateDisplay()
-  applyAppearance()
+  const [lowLabel, highLabel] = viz.colorLabels ?? [`low ${viz.colorBy}`, `high ${viz.colorBy}`]
+  colorLowController.name(lowLabel)
+  colorHighController.name(highLabel)
+  Object.assign(appearance, suggestedLook(viz))
+  refreshAppearance()
 
+  loadParams(values ?? defaultValues(viz.params))
+}
+
+/** Start the current visualization afresh with these parameter values, leaving the appearance alone. */
+function loadParams(values: ParamValues): void {
+  const { params, autoplay } = state.viz
+  state.values = values
+  animator.reset()
+  // Each visualization decides whether it starts animated; ones that can't animate are always off.
+  animation.playing = hasAnimatableParams(params) && (autoplay ?? false)
   rebuildParamFolder()
   regenerate(true)
 }
@@ -166,7 +179,11 @@ function rebuildParamFolder(): void {
     paramFolder.add(animation, 'speed', 0, 4, 0.05).name('animation speed')
   }
   buildParamControls(paramFolder, state.viz.params, state.values, queueRegenerate)
-  paramFolder.add({ reset: () => selectVisualization(state.viz) }, 'reset').name('↺ reset parameters')
+  const reset = () => {
+    animation.speed = DEFAULT_ANIMATION_SPEED
+    loadParams(defaultValues(state.viz.params))
+  }
+  paramFolder.add({ reset }, 'reset').name('↺ reset parameters')
 }
 
 const lookFolder = gui.addFolder('Appearance')
@@ -175,13 +192,23 @@ const applyAppearance = () => {
   stage.controls.autoRotate = appearance.autoRotate
   stage.controls.autoRotateSpeed = appearance.rotateSpeed
 }
-const pointSizeController = lookFolder.add(appearance, 'pointSize', 1, 80, 0.5).name('point size').onChange(applyAppearance)
-const opacityController = lookFolder.add(appearance, 'opacity', 0.05, 1, 0.01).onChange(applyAppearance)
+/** Apply the appearance and show it in the panel, after changing it from code. */
+const refreshAppearance = () => {
+  for (const controller of lookFolder.controllers) controller.updateDisplay()
+  applyAppearance()
+}
+lookFolder.add(appearance, 'pointSize', 1, 80, 0.5).name('point size').onChange(applyAppearance)
+lookFolder.add(appearance, 'opacity', 0.05, 1, 0.01).onChange(applyAppearance)
 const colorLowController = lookFolder.addColor(appearance, 'colorLow').onChange(applyAppearance)
 const colorHighController = lookFolder.addColor(appearance, 'colorHigh').onChange(applyAppearance)
 lookFolder.add(appearance, 'autoRotate').name('auto rotate').onChange(applyAppearance)
 lookFolder.add(appearance, 'rotateSpeed', -5, 5, 0.1).name('rotate speed').onChange(applyAppearance)
 lookFolder.add(appearance, 'drawSeconds', 0, 15, 0.5).name('draw duration (s)')
+const resetAppearance = () => {
+  Object.assign(appearance, DEFAULT_APPEARANCE, suggestedLook(state.viz))
+  refreshAppearance()
+}
+lookFolder.add({ reset: resetAppearance }, 'reset').name('↺ reset appearance')
 
 const actionsFolder = gui.addFolder('Actions')
 const actions = {

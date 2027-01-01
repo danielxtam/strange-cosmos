@@ -35,15 +35,20 @@ export function defineAttractor(config: AttractorConfig): Visualization {
     colorBy: 'speed',
     params,
     generate(values) {
+      const steps = Math.round(values.steps)
       const trajectory = integrateRK4(config.system(values), {
         start: config.start,
         dt: values.dt,
-        steps: Math.round(values.steps),
+        steps,
         warmup: config.warmup ?? 1_000,
       })
       return {
         positions: trajectory.positions,
         scalars: normalizeRobust(trajectory.speeds),
+        notice:
+          trajectory.count < steps
+            ? 'With these settings the point flies off to infinity, so there is no full picture to draw. Try values closer to the defaults.'
+            : undefined,
       }
     },
   }

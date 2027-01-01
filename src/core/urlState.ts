@@ -10,7 +10,8 @@ export function readUrlState(): { vizId: string | null; values: Partial<ParamVal
   const params = new URLSearchParams(window.location.hash.slice(1))
   const values: Partial<ParamValues> = {}
   for (const [key, raw] of params) {
-    if (key === 'viz') continue
+    // A blank value ("sigma=") means "use the default"; Number('') would read it as 0.
+    if (key === 'viz' || raw.trim() === '') continue
     const n = Number(raw)
     if (Number.isFinite(n)) values[key] = n
   }
@@ -34,7 +35,10 @@ export function applyUrlValues(schema: ParamSchema, defaults: ParamValues, urlVa
 export function writeUrlState(vizId: string, schema: ParamSchema, values: ParamValues): void {
   const params = new URLSearchParams({ viz: vizId })
   for (const [key, def] of Object.entries(schema)) {
-    params.set(key, String(def.type === 'select' ? values[key] : roundToStep(values[key], def.step)))
+    // Only animated values are rounded (they pick up long decimals every frame). Everything else is
+    // stored exactly: in a chaotic system even rounding 2.6667 to 2.67 draws a different picture.
+    const animated = def.type === 'number' && def.animate !== undefined
+    params.set(key, String(animated ? roundToStep(values[key], def.step) : values[key]))
   }
   // replaceState: don't spam the back button with every slider tick.
   history.replaceState(null, '', `#${params.toString()}`)

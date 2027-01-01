@@ -57,6 +57,7 @@ export const chaosGame: Visualization = {
   description:
     'Start anywhere, pick one of a few fixed points at random, and jump part of the way toward it. Repeat a few hundred thousand times. You might expect a random cloud, but the points settle into a perfectly ordered fractal, made of smaller copies of itself.',
   colorBy: 'sub-copy',
+  colorLabels: ['first copy', 'last copy'],
   pointSize: 12,
   opacity: 0.55, // very dense: keep it from washing out
   params: {

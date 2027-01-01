@@ -10,6 +10,7 @@ export const torusKnot: Visualization = {
   description:
     'Wind a string around a doughnut, circling the hole p times while passing through it q times, then join the ends. If p and q share no common factor, you get a single loop, and it’s truly knotted when both are above 1. If they do share one, it splits into several linked loops.',
   colorBy: 'flow',
+  colorLabels: ['band color 1', 'band color 2'],
   pointSize: 20,
   autoplay: true,
   params: {
