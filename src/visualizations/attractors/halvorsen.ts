@@ -7,7 +7,7 @@ export const halvorsen = defineAttractor({
   description:
     'Three directions follow exactly the same rule, each one pushed around by the other two. Because no direction is special, the path has three matching lobes, like a propeller. The single setting works like friction, holding the point back as it swings from lobe to lobe.',
   coefficients: {
-    a: num(1.89, 1, 3, 0.01),
+    a: num(1.4, 1, 3, 0.01),
   },
   system: ({ a }) => (x, y, z, out) => {
     out[0] = -a * x - 4 * y - 4 * z - y * y
