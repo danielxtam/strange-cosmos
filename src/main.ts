@@ -2,6 +2,7 @@ import './style.css'
 import GUI from 'lil-gui'
 import { Stage } from './core/stage'
 import { PointCloudView, type Appearance } from './core/pointCloudView'
+import { Gallery } from './core/gallery'
 import { buildParamControls, clearFolder } from './core/gui'
 import { defaultValues, type ParamValues, type Visualization } from './core/types'
 import { applyUrlValues, readUrlState, writeUrlState } from './core/urlState'
@@ -104,6 +105,8 @@ function selectVisualization(viz: Visualization, values?: ParamValues): void {
 // ---------------------------------------------------------------------------
 
 const gui = new GUI({ title: 'Strange Cosmos' })
+// On phones (portrait or landscape) the open panel hides most of the picture, so start collapsed.
+if (window.matchMedia('(max-width: 640px), (max-height: 500px)').matches) gui.close()
 
 // Two-level picker: category first, then a visualization within it.
 const vizOptions = (categoryId: string) =>
@@ -114,16 +117,25 @@ const vizOptions = (categoryId: string) =>
 const selector = { category: categories[0].id, visualization: state.viz.id }
 let shownCategoryId = selector.category
 
+/** Give up a dropdown's focus once something is picked, so the keyboard shortcuts work again. */
+const releaseFocus = () => {
+  if (document.activeElement instanceof HTMLSelectElement) document.activeElement.blur()
+}
+
 const categoryController = gui
   .add(selector, 'category', Object.fromEntries(categories.map((c) => [c.name, c.id])))
   .onChange((id: string) => {
     const category = categories.find((c) => c.id === id) ?? categories[0]
     selectVisualization(category.visualizations[0])
+    releaseFocus()
   })
 
 const vizController = gui
   .add(selector, 'visualization', vizOptions(selector.category))
-  .onChange((id: string) => selectVisualization(getVisualization(id)))
+  .onChange((id: string) => {
+    selectVisualization(getVisualization(id))
+    releaseFocus()
+  })
 
 /** Keep both dropdowns in step with the current visualization (e.g. after loading a share link). */
 function syncSelectors(categoryId: string, vizId: string): void {
@@ -195,10 +207,62 @@ actionsFolder.add(actions, 'replay').name('▶ replay drawing')
 const copyController = actionsFolder.add(actions, 'copyLink').name('copy share link')
 actionsFolder.add(actions, 'savePng').name('save PNG')
 
-// Keyboard: H toggles the panel for clean screenshots.
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'h' && !(e.target instanceof HTMLInputElement)) gui.show(gui._hidden)
-})
+// ---------------------------------------------------------------------------
+// Browsing — gallery, previous/next, keyboard shortcuts
+// ---------------------------------------------------------------------------
+
+const browseNav = document.querySelector<HTMLElement>('.browse')!
+const gallery = new Gallery(document.querySelector<HTMLDialogElement>('dialog.gallery')!, categories, (viz) =>
+  selectVisualization(viz),
+)
+
+/** Move through all visualizations in registry order, wrapping around at the ends. */
+function stepVisualization(offset: 1 | -1): void {
+  const count = visualizations.length
+  const index = visualizations.indexOf(state.viz)
+  selectVisualization(visualizations[(index + offset + count) % count])
+}
+
+const openGallery = () => gallery.open(state.viz.id)
+
+browseNav.querySelector('.browse-prev')!.addEventListener('click', () => stepVisualization(-1))
+browseNav.querySelector('.browse-next')!.addEventListener('click', () => stepVisualization(1))
+browseNav.querySelector('.browse-gallery')!.addEventListener('click', openGallery)
+
+/** Fields that use letter or arrow keys themselves (number boxes, dropdowns). */
+const usesKeys = (target: EventTarget | null) =>
+  target instanceof HTMLSelectElement || (target instanceof HTMLInputElement && target.type !== 'checkbox')
+
+const onKeyDown = (e: KeyboardEvent) => {
+  // Leave browser shortcuts (e.g. Alt+← for back) alone, and don't race through on a held key.
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || usesKeys(e.target)) return
+
+  if (gallery.isOpen) {
+    if (e.key.toLowerCase() === 'g') gallery.close()
+    return
+  }
+
+  switch (e.key) {
+    case 'ArrowLeft':
+      stepVisualization(-1)
+      break
+    case 'ArrowRight':
+      stepVisualization(1)
+      break
+    case 'g':
+    case 'G':
+      openGallery()
+      break
+    case 'h':
+    case 'H':
+      // Hide the panel and the browse buttons for clean screenshots.
+      gui.show(gui._hidden)
+      browseNav.hidden = gui._hidden
+      break
+  }
+}
+// Capture phase: lil-gui stops key events inside its panel from bubbling up to the window.
+window.addEventListener('keydown', onKeyDown, { capture: true })
 
 // ---------------------------------------------------------------------------
 // Animation

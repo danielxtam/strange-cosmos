@@ -14,6 +14,18 @@
       <p class="hud-viz"></p>
       <p class="hud-desc"></p>
     </div>
+    <nav class="browse" aria-label="Browse visualizations">
+      <button type="button" class="browse-prev" aria-label="Previous visualization" title="Previous (←)">←</button>
+      <button type="button" class="browse-gallery" title="Open gallery (G)">Gallery</button>
+      <button type="button" class="browse-next" aria-label="Next visualization" title="Next (→)">→</button>
+    </nav>
+    <dialog class="gallery" aria-labelledby="gallery-title">
+      <header class="gallery-header">
+        <h2 id="gallery-title">Gallery</h2>
+        <button type="button" class="gallery-close" aria-label="Close gallery" title="Close (Esc)">✕</button>
+      </header>
+      <div class="gallery-content"></div>
+    </dialog>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

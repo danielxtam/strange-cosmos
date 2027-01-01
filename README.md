@@ -10,12 +10,13 @@ Built with [Three.js](https://threejs.org), [lil-gui](https://lil-gui.georgealwa
 
 ## How to use it
 
+- **Browse:** open the *Gallery* (or press `G`) to see everything at a glance, or use the `←` / `→` buttons or arrow keys to step through one at a time.
 - **Pick** a category, then a visualization, from the panel in the top right.
 - **Tweak** the parameters and watch the shape change as you drag. Some sliders (like an attractor's *points*) stop short of their limit to keep things fast; type a bigger number into the box to go further.
 - **Animate:** visualizations marked ▶ below animate on their own. Switch off *▶ animate* to set their parameters by hand.
 - **Explore:** drag to orbit, scroll to zoom, right-drag to pan.
 - **Share:** the URL always holds the current visualization and parameters. Use *copy share link* to send someone exactly what you're seeing.
-- **Capture:** *save PNG* downloads the current view. Press `H` to hide the panel first.
+- **Capture:** *save PNG* downloads the current view. Press `H` to hide the controls first.
 
 ## Visualizations
 
@@ -47,6 +48,7 @@ src/
     types.ts              the Visualization plugin contract
     stage.ts              renderer, camera, orbit controls, render loop
     pointCloudView.ts     glowing point shader + normalization to a common size
+    gallery.ts            full-screen thumbnail gallery
     gui.ts                builds lil-gui controls from a parameter schema
     urlState.ts           shareable #hash state
   math/
@@ -85,7 +87,10 @@ export const myViz: Visualization = {
 }
 ```
 
-Then add it to a category in `src/visualizations/index.ts` (or add a new category there). Ids must be unique across all categories. The GUI, URL state and rendering are automatic.
+Then add it to a category in `src/visualizations/index.ts` (or add a new category there). Ids must be unique across all categories. The GUI, gallery, URL state and rendering are automatic.
+
+For its gallery picture, add a 480×360 JPEG at `public/thumbnails/<id>.jpg`. Until then the gallery shows a blank tile with the name.
+
 For an ODE-based attractor, use `defineAttractor()` and just write the equations.
 
 For expensive parameters, add `sliderMax` (for example `{ ...num(100_000, 10_000, 1_000_000, 10_000), sliderMax: 300_000 }`). The slider then stops at `sliderMax` so it can't be dragged somewhere slow by accident, while typed values can still go up to `max`.

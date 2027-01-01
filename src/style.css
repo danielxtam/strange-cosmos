@@ -49,8 +49,151 @@ body {
   opacity: 0.6;
 }
 
+.browse {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 6px;
+}
+
+.browse[hidden] {
+  display: none;
+}
+
+.browse button,
+.gallery-close {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 8px;
+  background: rgb(20 21 32 / 0.8);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.browse button:hover,
+.gallery-close:hover {
+  background: rgb(48 48 72 / 0.9);
+}
+
+.browse button:focus-visible,
+.gallery-close:focus-visible,
+.gallery-tile:focus-visible {
+  outline: 2px solid #ff8a4c;
+  outline-offset: 2px;
+}
+
+.gallery {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: #05060a;
+  color: inherit;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gallery-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #05060a;
+}
+
+.gallery-header h2 {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.gallery-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+}
+
+.gallery-content section + section {
+  margin-top: 32px;
+}
+
+.gallery-content h3 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.gallery-tile {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 10px;
+  background: #0b0c14;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gallery-tile:hover {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.gallery-tile[aria-current] {
+  border-color: #ff8a4c;
+}
+
+.gallery-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-tile span {
+  display: block;
+  padding: 10px 12px;
+}
+
 @media (max-width: 640px) {
   .hud-desc {
     display: none;
+  }
+
+  /* The panel fills the top of a phone screen, so the browse buttons go below the title instead. */
+  .browse {
+    top: auto;
+    bottom: 16px;
+    left: 24px;
+  }
+
+  .hud {
+    bottom: 68px;
+  }
+
+  .gallery-header,
+  .gallery-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }
